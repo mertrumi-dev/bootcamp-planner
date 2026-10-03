@@ -46,21 +46,61 @@ def vids(course, u, limit=4):
         out += V.videos_for("PHYS1001B", u, 3)
     return out
 
+# Güz ders günleri (data/university.json ile aynı): gün → o gün dersi olan kurslar
+DAY_COURSES = {"mon": ["CS1011", "CS1001"], "tue": ["PHYS1002"], "wed": ["PHYS1002"],
+               "thu": ["MATH1001", "PHYS1001", "ENEN1001", "CS1001"], "fri": ["MATH1001", "PHYS1001", "CS1001"]}
+REV = {"MATH1001": "dersteki örnekleri bakmadan yeniden çöz + 5 problem", "PHYS1001": "dersteki örnekleri bakmadan çöz + 4 problem",
+       "PHYS1002": "dersteki örnekleri bakmadan çöz + 4 problem", "CS1001": "son dersin örnek kodunu bakmadan yeniden yaz; lab ödevi varsa başla",
+       "CS1011": "ana kavramları bakmadan 5 madde yaz, LMS özetiyle karşılaştır", "ENEN1001": "dersteki yazı kalıbıyla 1 kısa paragraf yaz"}
+PREP = {"MATH1001": "BUders videosu (1.25x) + LMS özeti, 2 örneği kendin çöz", "PHYS1001": "Rehber Mühendis videosu + LMS özeti, anlamadığın 2 yeri işaretle (derste sor)",
+        "PHYS1002": "Rehber Mühendis videosu + LMS özeti, anlamadığın 2 yeri işaretle (derste sor)", "CS1001": "LMS ders notunu oku, örnekleri kendin yaz",
+        "CS1011": "Akkaya videosu + LMS slaytlarına göz at", "ENEN1001": "Demirtaş videosu, konunun yazı kalıbını not al"}
+
+def _topic(c, u):
+    return SYL[c].get(u, "o haftanın konusu")
+
+def _rev(day, u, courses, extra=""):
+    parts = "; ".join(f"{COURSE_NAME[c]} ({_topic(c, u)}): {REV[c]}" for c in courses)
+    links = dedupe([l for c in courses for l in vids(c, u, 2)])
+    return blk(f"Bugünün tekrarı (üni W{u}) — önce LMS özetlerini oku (10 dk). {parts}.{extra} Yanlışlar hata defterine. (60 dk)", links)
+
+def _prep(label, u, courses):
+    parts = "; ".join(f"{COURSE_NAME[c]} ({_topic(c, u)}): {PREP[c]}" for c in courses)
+    links = dedupe([l for c in courses for l in vids(c, u, 2)])
+    return blk(f"Yarına hazırlık — {label}. {parts}. (60 dk)", links)
+
 def unistudy_fall(n, u):
-    """İçerik haftası n (güz, dersler var) için üniversite kendi-çalışma blokları — o haftanın konusunun Türkçe videolarıyla."""
-    m, p1, p2, cs, en, et = MATH.get(u, "o haftanın konusu"), PHYS1.get(u, "o haftanın konusu"), PHYS2.get(u, "o haftanın konusu"), CS1001.get(u, "o haftanın konusu"), ENEN.get(u, "o haftanın konusu"), CS1011.get(u, "o haftanın konusu")
+    """İçerik haftası n (güz, dersler var): hafta içi her gün 'bugünün tekrarı' + 'yarına hazırlık', Cumartesi haftanın tekrarı,
+    Pazar gelecek haftaya hazırlık — o haftanın konuları ve Türkçe videolarıyla."""
     bw = CS_BW.get(u)
-    if bw is None or bw < n: cs_note = f"bootcamp bunu Hafta {bw}'de yaptı → okul dersi retrieval; okul lab/ödevini bakmadan çöz" if bw else "okul notlarından çalış"
-    elif bw == n: cs_note = "bootcamp bu hafta aynı konuda → okul dersi + bootcamp problem seti birbirini tamamlar"
-    else: cs_note = f"okul bootcamp'in ÖNÜNDE (bootcamp Hafta {bw}'de derinleştirecek) → LMS ders notunu (Halil Özmen notes) oku, örnekleri kendin yaz; sınav kapsamı"
-    mv = vids("MATH1001", u, 6)
+    if bw is None or bw < n: cs_note = f" CS 1001: bootcamp bunu Hafta {bw}'de yaptı, okul ödevini bakmadan çöz." if bw else ""
+    elif bw == n: cs_note = " CS 1001: bootcamp bu hafta aynı konuda, problem setleri birbirini tamamlar."
+    else: cs_note = f" CS 1001: okul bootcamp'in önünde (bootcamp Hafta {bw}'de derinleştirecek), LMS notundaki örnekleri kendin yaz."
+    nxt = C.BY_C.get(C.BY_N[n]['c'] + 1)
+    camp_next = bool(nxt and nxt['kind'] == 'camp')
+    u2 = u + 1
+    if camp_next:
+        sun = blk(f"Gelecek haftaya hazırlık: {nxt['camp']['label']} başlıyor. Kamp planına göz at, vize/final kapsamındaki konuların listesini çıkar, "
+                  f"eksik özet/video kalan konuları işaretle. (90 dk)")
+    else:
+        parts = "; ".join(f"{COURSE_NAME[c]}: {_topic(c, u2)}" for c in ("MATH1001", "PHYS1001", "PHYS1002", "CS1001", "CS1011", "ENEN1001"))
+        sun = blk(f"Gelecek haftaya hazırlık (üni W{u2}) — her dersin yeni konusuna videodan ve LMS özetinden kısa bir giriş yap, sorularını not al. {parts}. (90 dk)",
+                  dedupe(vids("MATH1001", u2, 2) + vids("PHYS1001", u2, 2) + vids("PHYS1002", u2, 2)))
     return {
-        "mon": blk(f"CS 1001 hazırlık (üni W{u}: {cs}) — {cs_note}. Son dersin örnek kodlarını bakmadan yeniden yaz; lab ödevi varsa başla. (60 dk)"),
-        "tue": blk(f"Fizik II (üni W{u}: {p2}): önce videoyu izle (Rehber Mühendis), sonra ders notu özeti + 6 problem (Serway bölüm sonu); yanlışlar hata defterine. (60 dk)", vids("PHYS1002", u, 3)),
-        "wed": blk(f"Matematik I (üni W{u}: {m}): BUders videolarını izle (1.25x, durdurup örneği kendin çöz), sonra 10 problem çözümü görmeden. (60 dk)", mv[:3]),
-        "thu": blk(f"MATH 1001 Matematik I 09:00–11:00 — derse katıl VEYA aynı saatte kendi çalışması: {m}. Ders notu + BUders videoları + 10 problem; hata defteri. (120 dk)", mv[3:6] or mv[:3]),
-        "sat": blk(f"Fizik I (üni W{u}: {p1}): Rehber Mühendis videosu (1.25x; soru çözümü videolarında önce durdur, kendin dene) + ders notu özeti + 8 problem (Serway bölüm sonu), yanlışlar hata defterine. (90 dk)", vids("PHYS1001", u, 4)),
-        "sun": blk(f"Üniversite haftalık tekrar: Matematik I ({m}) 8 problem + Fizik II 4 problem + CS 1001 lab/quiz kontrolü + İngilizce ({en}: Hüseyin Demirtaş writing videosu, 1 paragraf yaz) + Etik ({et}: A. E. Akkaya videosu, ödev takibi). (90 dk)", vids("ENEN1001", u, 2) + vids("CS1011", u, 2)),
+        "mon_rev": _rev("mon", u, DAY_COURSES["mon"], cs_note),
+        "mon_prep": _prep("Salı Fizik II", u, ["PHYS1002"]),
+        "tue_rev": _rev("tue", u, DAY_COURSES["tue"]),
+        "tue_prep": _prep("Çarşamba Fizik II (konunun devamı, soru çözümüne ağırlık)", u, ["PHYS1002"]),
+        "wed_rev": _rev("wed", u, DAY_COURSES["wed"]),
+        "wed_prep": _prep("Perşembe Matematik I ve Fizik I", u, ["MATH1001", "PHYS1001"]),
+        "thu_rev": _rev("thu", u, ["MATH1001", "PHYS1001", "ENEN1001"]),
+        "thu_prep": _prep("Cuma CS 1001 lab dersi", u, ["CS1001"]),
+        "fri_rev": _rev("fri", u, DAY_COURSES["fri"]),
+        "fri_prep": blk("Ödev ve eksik kontrolü: Ödevler sekmesi, LMS duyuruları ve mailler; hafta sonuna kalan işlerin listesini çıkar, hata defterini gözden geçir. (60 dk)"),
+        "sat": blk(f"Haftanın tekrarı (üni W{u}): Matematik I ({_topic('MATH1001', u)}) 8 problem + Fizik I ({_topic('PHYS1001', u)}) 6 problem + Fizik II ({_topic('PHYS1002', u)}) 4 problem "
+                   f"+ CS 1001 lab/quiz kontrolü + İngilizce ({_topic('ENEN1001', u)}: 1 paragraf) + Etik ({_topic('CS1011', u)}: ödev takibi); yanlışlar hata defterine. (90 dk)",
+                   dedupe(vids("ENEN1001", u, 2) + vids("CS1011", u, 2))),
+        "sun": sun,
     }
 
 def uni_note_fall(n, u):
