@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Takvim: 29 Eylül 2026'dan itibaren her takvim haftası ya bir İÇERİK haftası (40 bootcamp haftasından biri)
+"""Takvim: 5 Ekim 2026 Pazartesi'den itibaren (Kaan, 3 Ekim 2026: "5 Ekim ilk gün olsun") her takvim haftası ya bir İÇERİK haftası (40 bootcamp haftasından biri)
 ya da bir KAMP haftasıdır (vize/final öncesi 2 hafta + sınav haftaları: bootcamp durur, yalnızca üniversite).
 
 Kural (Kaan, 29 Eylül 2026): "vize ve finallerin 2 hafta öncesini tamamen bootcamp durdurup derslere ayır;
@@ -8,7 +8,11 @@ ABÜ 2026–27 resmi takvimi: güz vize 31 Ekim–8 Kasım · dersler 25 Aralık
 bahar 22 Şubat · bahar vize 10–18 Nisan · dersler 4 Haziran'da biter · bahar final 5–18 Haziran."""
 import datetime as _dt
 
-START = _dt.date(2026, 9, 28)          # takvim haftası 1 (Pazartesi); bootcamp Salı 29 Eylül başlar
+START = _dt.date(2026, 9, 28)          # takvim haftası 1 (Pazartesi); kamp numaraları buna göre sabit
+PLAN_START = _dt.date(2026, 10, 5)     # plan bu Pazartesi başlar (takvim haftası 2); öncesi plan dışı
+# Okulun kaçırılan ilk 3 haftası (üni W1–W3, 14 Eylül – 4 Ekim) ilk 3 hafta sonuna telafi blokları olarak eklenir:
+# takvim haftası → telafi hafta sonu sırası (ayrıntı: uni_sync.catchup)
+CATCHUP_C = {2: 1, 3: 2, 4: 3}
 TRM = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
 
 # Kamp haftaları: takvim haftası numarası -> (sınav türü, dönem, kamp içi sıra, toplam, ders var mı, sınav haftası mı)
@@ -63,7 +67,6 @@ def week_dates(c):
 
 def date_str(c):
     a, b = week_dates(c)
-    if c == 1: a = a + _dt.timedelta(days=1)
     if a.month == b.month: return f"{a.day} – {b.day} {TRM[b.month-1]} {b.year}"
     if a.year == b.year: return f"{a.day} {TRM[a.month-1]} – {b.day} {TRM[b.month-1]} {b.year}"
     return f"{a.day} {TRM[a.month-1]} {a.year} – {b.day} {TRM[b.month-1]} {b.year}"
@@ -75,9 +78,9 @@ def holidays_in(c):
 def content_template(c, n):
     """İçerik haftası n takvim haftası c'ye düşünce kullanılacak hafta şablonu."""
     s = semester_of(c); hol = holidays_in(c)
-    if c == 1: return "W1"
     if s == "fall":
-        return "FALL_A" if n <= 7 else "FALL_B"
+        t = "FALL_A" if n <= 7 else "FALL_B"
+        return t + "_CU" if c in CATCHUP_C else t
     if s in ("break", "summer"):
         return "BREAK_HOL_MON" if 0 in hol else "BREAK"
     if s == "spring":
@@ -94,7 +97,8 @@ def camp_template(c):
     hol = holidays_in(c)
     if examweek: return "CAMP_EXAM"
     if not classes: return "CAMP_NOCLASS_HOL_FRI" if 4 in hol else "CAMP_NOCLASS"
-    return "CAMP_CLASS_HOL_THU" if 3 in hol else "CAMP_CLASS"
+    if 3 in hol: return "CAMP_CLASS_HOL_THU"
+    return "CAMP_CLASS_CU" if c in CATCHUP_C else "CAMP_CLASS"
 
 def build():
     """[{c, kind, n|camp, start, end, dates, semester, uni_week, template, holidays, lab_default}]"""
@@ -102,7 +106,8 @@ def build():
     while n < 40:
         c += 1
         a, b = week_dates(c)
-        base = dict(c=c, start=a, end=b, dates=date_str(c), semester=semester_of(c), uni_week=uni_week_of(c),
+        if b < PLAN_START: continue
+        base = dict(c=c, start=a, end=b, dates=date_str(c), semester=semester_of(c), uni_week=uni_week_of(c), catchup_i=CATCHUP_C.get(c),
                     holidays=holidays_in(c), classes=has_classes(c), lab_default=(has_classes(c) and c % 2 == 1))
         if c in CAMPS:
             exam, sem, idx, total, classes, examweek = CAMPS[c]

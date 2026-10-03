@@ -95,15 +95,12 @@ HOWTO = """
 """
 
 CATCHUP = {
-1: """<strong>Telafi planı — kaçırılan ders haftası (üni W2, 21–25 Eylül) bu hafta ve gelecek hafta kapatılır; bootcamp blokları değişmez, üniversite blokları ikiye bölünür.</strong>
+1: """<strong>Telafi planı — okulun kaçırılan ilk 3 haftası (üni W1–W3, 14 Eylül – 4 Ekim).</strong> Program 5 Ekim Pazartesi başladı; kaçırılan konular ilk 3 hafta sonuna eklendi, hafta içi ritim değişmez.
 <ul>
-<li><strong>Bugün (Salı) ilk iş, 20 dk:</strong> LMS'te her dersin duyurularını ve OBS devamsızlığı kontrol et; CS 1011'de "Attendance – 28.09" ödevi var, teslim edilmediyse hocaya yaz. Her ders için notlarını paylaşacak bir sınıf arkadaşı belirle.</li>
-<li><strong>Matematik I (öncelik 1):</strong> kaçırılan konu limit ve süreklilik, türevin temeli. Çarşamba 60 dk → limit tanımı + 8 limit problemi; Perşembe 09:00–11:00 → ilk saat süreklilik + L'Hospital öncesi limit türleri, ikinci saat bu haftanın konusu (türev kuralları); Pazar 45 dk → türev kuralları 8 problem. Bu hafta Cuma 16:15 bootcamp bloğu da Matematik'e verilir: limit + türev karışık 10 problem (bootcamp görevi Cumartesi'ye kayar, o gün 3 blok).</li>
-<li><strong>Fizik I:</strong> kaçırılan konu ölçüm, birimler, boyut analizi, anlamlı basamak (üni W1–2). Cumartesi 90 dk → 40 dk bu konu (LMS: "Physics and Measurements" + Serway Ch.1, 6 problem), 50 dk bu haftanın konusu (tek boyutta hareket, LMS "MotionInOneDimension 01–03" + SampleProblems).</li>
-<li><strong>Fizik II:</strong> Salı 60 dk → LMS "Chapter 23: Electric Field" slaytları + "Vector Conversions Example"; Coulomb yasası 4 problem. Vektör tekrarı Fizik I ile ortak.</li>
-<li><strong>CS 1001:</strong> Pazartesi bloğu bu hafta yok (hafta Salı başlıyor); LMS'teki "Week 2 slides" (Python_Programming_Lecture_1.pptx) Perşembe 17:30 bootcamp bloğunun ilk 15 dakikasında hızlı geçilir — içeriği bootcamp Week 1 zaten kapsıyor.</li>
-<li><strong>İngilizce:</strong> Pazar bloğunun 20 dk'sı → kitapçık Week 2 (hard/soft skills, paraphrasing, present tense); Week 3 dersinde işlenen instructional writing'i derste yakala.</li>
-<li><strong>Etik:</strong> Pazar 15 dk → LMS "CS1011_Lecture_1" PDF'ini oku (tarih, algoritma nedir); syllabus'taki ödev/quiz tarihlerini takvime yaz.</li>
+<li><strong>1. hafta sonu (10–11 Ekim):</strong> W1–W2. Cumartesi 14:30–16:30 Matematik I limit/süreklilik, Fizik I ölçüm-birimler-vektöre giriş, Fizik II Coulomb; Pazar 17:00–19:00 CS 1001 giriş dosyaları, Etik "what is computing", İngilizce sentence basics.</li>
+<li><strong>2. hafta sonu (17–18 Ekim):</strong> W3 konuları, aynı saatlerde.</li>
+<li><strong>3. hafta sonu (24–25 Ekim, vize kampı):</strong> W1–W3 kapalı kitap kontrolü; doğru çıkmayan konu hata defterine ve vize kampı bloklarına girer.</li>
+<li><strong>İlk gün (5 Ekim) ilk iş, 20 dk:</strong> LMS'te her dersin duyurularını ve OBS devamsızlığı kontrol et; kaçırılan quiz/ödev varsa hocaya yaz.</li>
 </ul>""",
-2: """<strong>Telafi planı, 2. ve son hafta:</strong> Pazartesi 14:30 bloğu → CS 1001 Week 2–3 slaytlarını tarayıp okulun lab görevlerini yap (bootcamp ile aynı konu, hızlı). Çarşamba Matematik bloğunda limit/süreklilikten 5 karışık problem (telafi kontrolü) + türev 5 problem. Cumartesi Fizik I bloğunun ilk 20 dk'sı birim/boyut analizi kontrolü (3 problem), kalanı bu haftanın konusu. Pazar bloğunda "telafi bitti mi?" kontrolü: her ders için kaçırılan haftanın 3 problemini çözüp doğru çıkıyorsa telafi kapanır; çıkmıyorsa yalnızca o ders için Week 3 Çarşamba bloğu uzatılır. Bundan sonra program dönem sonuna kadar değişmeden uygulanır.""",
+2: """<strong>Telafi planı, 2/3:</strong> bu hafta sonu okulun W3 konuları (Cumartesi sayısal dersler, Pazar CS 1001 / Etik / İngilizce). Gelecek hafta sonu vize kampının ilk hafta sonu; W1–W3 kapalı kitap kontrolüyle telafi kapanır.""",
 }
