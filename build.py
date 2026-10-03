@@ -100,7 +100,7 @@ def render_day(sec_id, cal, di, pattern, slot_iter, us_txt, key_prefix, generic)
     date = cal['start'] + datetime.timedelta(days=di)
     dstr = date.strftime("%d.%m")
     if pattern is None:
-        return f'<div class="day day-empty"><div class="day-h"><span class="day-name">{name}</span><span class="day-date">{dstr}</span></div><p class="muted">Bootcamp bu günden önce başlar (28 Eylül üniversite ilk haftası).</p></div>'
+        return f'<div class="day day-empty"><div class="day-h"><span class="day-name">{name}</span><span class="day-date">{dstr}</span></div><p class="muted">Plan bu günden sonra başlar.</p></div>'
     blocks = DAY[pattern]
     out = []
     is_mon = pattern in ('fall_mon_A', 'fall_mon_B', 'camp_mon')
@@ -290,7 +290,7 @@ front = f'''
   <p class="eyebrow">Antalya Bilim Üniversitesi · Bilgisayar Mühendisliği 1. sınıf · 2026–2027</p>
   <h1>10-Month Computer Science &amp; Software Engineering Foundation Program</h1>
   <p class="subtitle">University-Integrated • AI-Free • 40 içerik haftası + 14 üniversite kamp haftası</p>
-  <p class="lead">29 Eylül 2026 – {END.day} {TRM[END.month-1]} {END.year} (54 takvim haftası: 40 bootcamp + 14 kamp). Toplam planlı deep-work: <strong>{mins/60:.0f} saat</strong> (haftalık {mins/60/40:.1f} ortalama) · üniversite kendi çalışması (bootcamp planı içinde): <strong>{usm/60:.0f} saat</strong> · <strong>{ex}</strong> egzersiz · <strong>{pr}</strong> problem · <strong>{asg}</strong> assignment · Web App 1 + Capstone · 10 checkpoint · kamp haftalarında üniversite çalışması: <strong>{CAMP_US/60:.0f} saat</strong>.</p>
+  <p class="lead">{C.PLAN_START.day} {TRM[C.PLAN_START.month-1]} {C.PLAN_START.year} – {END.day} {TRM[END.month-1]} {END.year} ({len(C.CAL)} takvim haftası: 40 bootcamp + 14 kamp). Toplam planlı deep-work: <strong>{mins/60:.0f} saat</strong> (haftalık {mins/60/40:.1f} ortalama) · üniversite kendi çalışması (bootcamp planı içinde): <strong>{usm/60:.0f} saat</strong> · <strong>{ex}</strong> egzersiz · <strong>{pr}</strong> problem · <strong>{asg}</strong> assignment · Web App 1 + Capstone · 10 checkpoint · kamp haftalarında üniversite çalışması: <strong>{CAMP_US/60:.0f} saat</strong>.</p>
   <div class="hero-actions"><button id="gotoToday" class="btn">Bu haftaya git</button><span id="overall" class="overall"></span></div>
 </div>
 
@@ -376,7 +376,7 @@ front = f'''
 <section class="front" id="lab">
 <h2>5. Lab haftası sistemi</h2>
 <p>Fizik laboratuvarları iki haftada bir yapılır ve tarihleri değişebilir. Bu nedenle plan iki ayrı müfredat değil, tek bir öğrenme hattı ve bir anahtar kullanır: her haftanın başındaki <strong>"Lab haftası"</strong> anahtarı açıldığında Pazartesi 09:00–12:00 Fizik I Lab ve Perşembe 09:00–12:00 Fizik II Lab blokları takvime girer; Pazartesi 09:30 bootcamp bloğu Cumartesi 14:00'e kayar (Cumartesi'de üçüncü blok olarak yapılır), Perşembe 17:30 bloğu lab raporuna dönüşür ve içindeki bootcamp görevi Cumartesi'ye eklenir. Haftalık bootcamp yükü lab haftasında yaklaşık 1–1.5 saat azalır; hiçbir konu atlanmaz.</p>
-<p>Varsayılan olarak 28 Eylül haftası lab haftası kabul edilmiş ve iki haftada bir işaretlenmiştir (takvimin tek haftaları: Week 3, Kamp 2, Week 5, 7, ...). Lab günü değişirse ilgili haftanın anahtarını değiştirmen yeterlidir; seçim tarayıcıda kalır. Perşembe Fizik II Lab'ı Matematik I (09:00–11:00) ve Fizik I (11:00–13:00) ile çakışmaktadır; lab haftasında bu çakışmayı bölümle teyit et ve kaçırılan dersin konusunu Perşembe akşam bloğunda tamamla.</p>
+<p>Varsayılan olarak 12 Ekim haftasından başlayarak iki haftada bir lab haftası işaretlenmiştir (12 Ekim, 26 Ekim, 9 Kasım, ...). Lab günü değişirse ilgili haftanın anahtarını değiştirmen yeterlidir; seçim tarayıcıda kalır. Perşembe Fizik II Lab'ı Matematik I (09:00–11:00) ve Fizik I (11:00–13:00) ile çakışmaktadır; lab haftasında bu çakışmayı bölümle teyit et ve kaçırılan dersin konusunu Perşembe akşam bloğunda tamamla.</p>
 </section>
 
 <section class="front" id="exam">

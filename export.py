@@ -11,8 +11,9 @@ from links import enrich, how_for
 KIND = {"bc": "bootcamp", "us": "uni_study", "wr": "review", "holiday": "holiday"}
 
 def us_val(v):
-    if isinstance(v, dict): return v["text"], [[t, u, ""] for t, u in v.get("links", [])]
-    return (v or ""), []
+    """(metin, adımlar, linkler). Adım listesi verilmemişse metnin tamamı tek adım."""
+    if isinstance(v, dict): return v["text"], v.get("steps") or [v["text"]], [[t, u, ""] for t, u in v.get("links", [])]
+    return (v or ""), [v or ""], []
 
 def blocks_for(cal, tasks, us_txt, key_prefix):
     out = []; ti = 0; seen_how = set()
@@ -28,10 +29,10 @@ def blocks_for(cal, tasks, us_txt, key_prefix):
                 out.append(dict(date=d.isoformat(), day=di, time=b['time'], kind="bootcamp", minutes=b['min'], role=b['role'], text=txt, steps=steps, links=[list(l) for l in links], how=hows, lab_note=b.get('lab')))
             elif k == 'us':
                 v = us_txt.get(f"{di}.{b['key']}", us_txt.get(b['key'], ''))
-                text, links = us_val(v)
-                out.append(dict(date=d.isoformat(), day=di, time=b['time'], kind="uni_study", minutes=b['min'], role="", text=text, steps=[text], links=links, how=[], lab_note=b.get('lab')))
+                text, steps, links = us_val(v)
+                out.append(dict(date=d.isoformat(), day=di, time=b['time'], kind="uni_study", minutes=b['min'], role="", text=text, steps=steps, links=links, how=[], lab_note=b.get('lab')))
             elif k == 'wr':
-                out.append(dict(date=d.isoformat(), day=di, time=b['time'], kind="review", minutes=45, role="wr", text="Weekly Review formunu doldur (Reviewler sekmesi).", steps=["Weekly Review formunu doldur (Reviewler sekmesi)."], links=[], how=[], lab_note=None))
+                out.append(dict(date=d.isoformat(), day=di, time=b['time'], kind="review", minutes=45, role="wr", text="Haftalık değerlendirme formunu doldur (Hafta sekmesi).", steps=["Haftalık değerlendirme formunu doldur (Hafta sekmesi)."], links=[], how=[], lab_note=None))
             elif k == 'holiday':
                 nm = cal['holidays'].get(di, 'Resmi tatil')
                 out.append(dict(date=d.isoformat(), day=di, time="Tatil", kind="holiday", minutes=0, role="", text=f"{nm} — üniversite yok; hafif gün.", steps=[f"{nm} — üniversite yok; hafif gün."], links=[], how=[], lab_note=None))

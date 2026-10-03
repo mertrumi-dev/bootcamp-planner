@@ -103,6 +103,49 @@ def unistudy_fall(n, u):
         "sun": sun,
     }
 
+# Okulun kaçırılan ilk 3 haftası (üni W1–W3, 14 Eylül – 4 Ekim; Kaan, 3 Ekim 2026: "kayıp konuları ilk 3 hafta sonuna ver").
+# W1'de syllabus'ta yalnızca Fizik I konusu var, bu yüzden: 1. hafta sonu W1+W2, 2. hafta sonu W3,
+# 3. hafta sonu (vize kampının ilk hafta sonu) W1–W3 telafi kontrolü. Cumartesi sayısal dersler, Pazar CS 1001 / Etik / İngilizce.
+CU = {"MATH1001": "BUders videosu + LMS dosyası; çözümlü örnekleri kapatıp kendin çöz, sonra 6 problem",
+      "PHYS1001": "Rehber Mühendis videosu + LMS dosyası; formülleri karta yaz, 5 problem",
+      "PHYS1002": "Rehber Mühendis videosu + LMS dosyası; formülleri karta yaz, 5 problem",
+      "CS1001": "LMS ders notunu oku, örnekleri bakmadan yaz ve çalıştır; o haftanın lab ödevi varsa yap",
+      "CS1011": "Akkaya videosu + LMS slaytları; bakmadan 5 maddelik özet yaz",
+      "ENEN1001": "Demirtaş videosu + kitapçıktaki ilgili ünite; konunun kalıbıyla 1 paragraf yaz"}
+CU_CHECK = {"MATH1001": "W2–W3'ten kapalı kitap 6 karışık problem (limit, süreklilik, türev kuralları)",
+            "PHYS1001": "W1–W3'ten kapalı kitap 5 problem (birim/boyut analizi, vektör, serbest düşme)",
+            "PHYS1002": "W2–W3'ten kapalı kitap 4 problem (Coulomb, elektrik alan)",
+            "CS1001": "W3 konularıyla (tipler, değişkenler, casting) bakmadan 3 küçük program yaz ve çalıştır",
+            "CS1011": "W2–W3 kavramlarını (computing, analog/dijital, transistör, kapı) bakmadan 10 madde yaz, slaytlarla karşılaştır",
+            "ENEN1001": "W2–W3 kalıplarıyla (instructional writing, past tense) 1 paragraf yaz, kitapçıktaki örnekle karşılaştır"}
+CU_PLAN = {1: (("PHYS1001", 1), ("MATH1001", 2), ("PHYS1001", 2), ("PHYS1002", 2), ("CS1001", 2), ("CS1011", 2), ("ENEN1001", 2)),
+           2: (("MATH1001", 3), ("PHYS1001", 3), ("PHYS1002", 3), ("CS1001", 3), ("CS1011", 3), ("ENEN1001", 3))}
+SAT_C = ("MATH1001", "PHYS1001", "PHYS1002")
+
+def _cu_part(c, u):
+    t = SYL[c].get(u)
+    if t: return f"{COURSE_NAME[c]} (W{u}: {t}): {CU[c]}"
+    return f"{COURSE_NAME[c]} (W{u}): syllabus'ta konu yok — LMS'teki ilk hafta dosyalarını ve duyuruları oku (15 dk)"
+
+def catchup(i):
+    """Telafi hafta sonu i (1–3): Cumartesi ve Pazar birer 2 saatlik ders çalışması bloğu."""
+    if i in CU_PLAN:
+        items = CU_PLAN[i]; label = "W1–W2" if i == 1 else "W3"
+        def one(day, sel):
+            head = f"Telafi {i}/3 — okulun kaçırılan {label} konuları ({day})."
+            parts = [_cu_part(c, u) + "." for c, u in sel]
+            tail = "Anlamadığın yerleri derste sormak için not al. (120 dk)"
+            links = dedupe([l for c, u in sel for l in vids(c, u, 2)])
+            return dict(blk(" ".join([head] + parts + [tail]), links), steps=[head] + parts + [tail])
+        return {"cu_sat": one("sayısal dersler", [x for x in items if x[0] in SAT_C]),
+                "cu_sun": one("CS 1001, Etik, İngilizce", [x for x in items if x[0] not in SAT_C])}
+    def chk(day, cs):
+        head = f"Telafi 3/3 — W1–W3 kontrolü ({day})."
+        parts = [f"{COURSE_NAME[c]}: {CU_CHECK[c]}." for c in cs]
+        tail = "Doğru çıkmayan konu → hata defteri + videosunu tekrar izle; telafi bu blokla kapanır, kalan eksikler vize kampı bloklarına girer. (120 dk)"
+        return dict(blk(" ".join([head] + parts + [tail])), steps=[head] + parts + [tail])
+    return {"cu_sat": chk("sayısal dersler", SAT_C), "cu_sun": chk("CS 1001, Etik, İngilizce", ("CS1001", "CS1011", "ENEN1001"))}
+
 def uni_note_fall(n, u):
     bw = CS_BW.get(u)
     cs = CS1001.get(u, "")
@@ -161,7 +204,7 @@ def camp_unistudy(w):
         if dpat is None: continue
         rot = (ROT_EXAM if dpat == "camp_exam" else ROT_CLASS)[di]
         for b in DAY[dpat]:
-            if b['kind'] == 'us':
+            if b['kind'] == 'us' and not b['key'].startswith('cu_'):
                 slots.append((di, b['key'], rot.get(b['key'], "MATH1001")))
     per_course = {}
     for _, _, c in slots: per_course[c] = per_course.get(c, 0) + 1
@@ -197,6 +240,7 @@ def camp_unistudy(w):
             out[f"{di}.{k}"] = blk(f"{name} — {EXAM_UP} HAFTASI, {ph_name}: OBS sınav programına göre sırayı değiştir (sınavı en yakın ders öne). {ph_how}. Kapsam: {', '.join(f'W{u}' for u in sc[:8])}.", rv[:3])
         else:
             out[f"{di}.{k}"] = blk(f"{name} — {EXAM_UP} HAFTASI 2, {ph_name}: {ph_how}. Sınavı bitmiş dersi listeden çıkar; kalan derslere böl.")
+    if w.get('catchup_i'): out.update(catchup(w['catchup_i']))
     return out
 
 CAMP_TASK = {
@@ -231,6 +275,7 @@ def apply(weeks):
         if cw['semester'] == 'fall' and cw['classes'] and u:
             w['uni'] = uni_note_fall(n, u)
             w['unistudy'] = unistudy_fall(n, u)
+            if cw.get('catchup_i'): w['unistudy'].update(catchup(cw['catchup_i']))
         elif cw['semester'] == 'spring':
             w['uni'] = f"Bahar dönemi üni W{u}: ders programı ve syllabus'lar OBS/LMS'te yayınlanınca (Şubat 2027) bu alan ve üniversite blokları güncellenir; şablon güz düzenidir. " + w.get('uni', '')
             w['unistudy'] = {}

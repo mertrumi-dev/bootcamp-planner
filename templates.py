@@ -53,6 +53,11 @@ DAY = {
     "fall_sat_B": [BC("09:30–11:30", 120), BC("11:45–13:45", 120), BC("14:30–16:30", 120), US("17:00–18:30", 90, "sat"), FREE],
     "fall_sun":   [BC("10:00–11:30", 90, role="review"), BC("11:45–12:45", 60, role="check"),
                    US("14:00–15:30", 90, "sun"), WR],
+    # Telafi hafta sonları (okulun kaçırılan W1–W3'ü, ilk 3 hafta sonu): Cumartesi + Pazar 2'şer saat ek ders çalışması
+    "fall_sat_A_cu": [BC("09:30–11:30", 120), BC("11:45–13:45", 120), US("14:30–16:30", 120, "cu_sat"), US("17:00–18:30", 90, "sat"), FREE],
+    "fall_sat_B_cu": [BC("09:30–11:30", 120), BC("11:45–13:45", 120), BC("14:30–16:30", 120), US("17:00–18:30", 90, "sat"), US("19:00–21:00", 120, "cu_sat"), FREE],
+    "fall_sun_cu":   [BC("10:00–11:30", 90, role="review"), BC("11:45–12:45", 60, role="check"),
+                      US("14:00–15:30", 90, "sun"), WR, US("17:00–19:00", 120, "cu_sun")],
     # Sınav haftası (Exam Mode): bootcamp bakım düzeyi, üniversite öncelikli
     "exam_day":   [BC("09:00–10:00", 60, role="maint", note="Sınav saatine göre kaydır; sınav günü sınav sonrasına al"),
                    US("10:30–12:00", 90, "exam1"), US("13:30–15:00", 90, "exam2"), US("16:00–17:30", 90, "exam3"), FREE],
@@ -88,6 +93,8 @@ DAY = {
                    US("16:15–17:45", 90, "c2"), BC("18:00–18:20", 20, role="maint"), FREE],
     "camp_sat":   [US("09:30–11:00", 90, "c1"), US("11:20–12:50", 90, "c2"), US("14:00–15:30", 90, "c3"), BC("15:40–16:00", 20, role="maint"), FREE],
     "camp_sun":   [US("10:00–11:30", 90, "c1"), US("11:45–13:15", 90, "c2"), US("14:30–16:00", 90, "c3"), BC("16:50–17:10", 20, role="review"), WR],
+    "camp_sat_cu": [US("09:30–11:00", 90, "c1"), US("11:20–12:50", 90, "c2"), US("14:00–15:30", 90, "c3"), BC("15:40–16:00", 20, role="maint"), US("16:30–18:30", 120, "cu_sat"), FREE],
+    "camp_sun_cu": [US("10:00–11:30", 90, "c1"), US("11:45–13:15", 90, "c2"), US("14:30–16:00", 90, "c3"), WR, BC("16:50–17:10", 20, role="review"), US("17:30–19:30", 120, "cu_sun")],
     # ders yok (final öncesi / sınav haftası): günde 4 blok; sınav günü sınav saatine göre kaydır
     "camp_exam":  [US("09:00–10:30", 90, "c1"), US("11:00–12:30", 90, "c2"), US("14:00–15:30", 90, "c3"), US("16:00–17:30", 90, "c4"), BC("17:40–18:00", 20, role="maint"), FREE],
     "camp_hol":   [HOL, US("10:00–11:30", 90, "c1"), US("14:00–15:30", 90, "c2"), BC("15:40–16:00", 20, role="maint"), FREE],
@@ -98,9 +105,10 @@ DAY = {
 DAYNAMES = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
 
 WEEK_TEMPLATES = {
-    "W1":      [None, "fall_tue", "fall_wed", "fall_thu", "fall_fri", "fall_sat_A", "fall_sun"],
     "FALL_A":  ["fall_mon_A", "fall_tue", "fall_wed", "fall_thu", "fall_fri", "fall_sat_A", "fall_sun"],
     "FALL_B":  ["fall_mon_B", "fall_tue", "fall_wed", "fall_thu", "fall_fri", "fall_sat_B", "fall_sun"],
+    "FALL_A_CU": ["fall_mon_A", "fall_tue", "fall_wed", "fall_thu", "fall_fri", "fall_sat_A_cu", "fall_sun_cu"],
+    "FALL_B_CU": ["fall_mon_B", "fall_tue", "fall_wed", "fall_thu", "fall_fri", "fall_sat_B_cu", "fall_sun_cu"],
     "VIZE_LITE_HOL": ["fall_mon_A", "fall_tue", "fall_wed", "holiday", "fall_fri", "exam_day", "exam_sun"],
     "EXAM":    ["exam_day"] * 6 + ["exam_sun"],
     "EXAM_SAT_FREE": ["exam_day"] * 5 + ["break_sat", "break_sun"],
@@ -117,6 +125,7 @@ WEEK_TEMPLATES = {
     "YEAR2":   ["break_2", "break_2", "break_2", "break_2", "break_2", "break_sat", "break_sun"],
     # Kamp şablonları
     "CAMP_CLASS": ["camp_mon", "camp_tue", "camp_wed", "camp_thu", "camp_fri", "camp_sat", "camp_sun"],
+    "CAMP_CLASS_CU": ["camp_mon", "camp_tue", "camp_wed", "camp_thu", "camp_fri", "camp_sat_cu", "camp_sun_cu"],
     "CAMP_CLASS_HOL_THU": ["camp_mon", "camp_tue", "camp_wed", "camp_hol", "camp_fri", "camp_sat", "camp_sun"],
     "CAMP_NOCLASS": ["camp_exam"] * 6 + ["camp_sun"],
     "CAMP_NOCLASS_HOL_FRI": ["camp_exam"] * 4 + ["camp_hol", "camp_exam", "camp_sun"],
