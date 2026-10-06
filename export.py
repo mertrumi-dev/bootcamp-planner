@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """build.py'nin hazırladığı WEEKS + takvimi (1) studyhub data/weeks.json ve (2) Mac klasörleri için weeks_v5.json olarak yazar."""
-import json, datetime, sys, os
+import json, datetime, sys, os, re
 sys.path.insert(0, '.')
 import build as B          # build.py çalışır (artifact.html/print.html yeniden üretilir) ve WEEKS'i hazırlar
 from templates import DAY, WEEK_TEMPLATES, DAYNAMES, US_DEFAULT_FALL, US_DEFAULT_SPRING
@@ -15,11 +15,21 @@ def us_val(v):
     if isinstance(v, dict): return v["text"], v.get("steps") or [v["text"]], [[t, u, ""] for t, u in v.get("links", [])]
     return (v or ""), [v or ""], []
 
+# Saatsiz plan (Kaan, 6 Ekim 2026: "dersler harici çalışmalar için saat ve süre belirtme, o gün halledilmesi gerektiğini söyle"):
+# studyhub'a giden bloklarda saat yerine gün içi sıra numarası ("01", "02", ...) yazılır; metinlerdeki "(90 dk)" gibi süreler silinir.
+# Şablonlardaki saatler yalnızca artifact/print çıktısı ve slot sayımı içindir.
+_DUR = re.compile(r"\s*\(\d+\s*dk\)")
+CU_DAYS = uni_sync.catchup_days()
+
+def _nodur(t):
+    return _DUR.sub("", t or "")
+
 def blocks_for(cal, tasks, us_txt, key_prefix):
     out = []; ti = 0; seen_how = set()
     for di, pat in enumerate(WEEK_TEMPLATES[cal['template']]):
         if pat is None: continue
         d = cal['start'] + datetime.timedelta(days=di)
+        day0 = len(out)
         for b in DAY[pat]:
             k = b['kind']
             if k == 'bc':
@@ -36,6 +46,12 @@ def blocks_for(cal, tasks, us_txt, key_prefix):
             elif k == 'holiday':
                 nm = cal['holidays'].get(di, 'Resmi tatil')
                 out.append(dict(date=d.isoformat(), day=di, time="Tatil", kind="holiday", minutes=0, role="", text=f"{nm} — üniversite yok; hafif gün.", steps=[f"{nm} — üniversite yok; hafif gün."], links=[], how=[], lab_note=None))
+        if d in CU_DAYS:
+            text, steps, links = us_val(CU_DAYS[d])
+            out.append(dict(date=d.isoformat(), day=di, time="", kind="uni_study", minutes=90, role="catchup", text=text, steps=steps, links=links, how=[], lab_note=None))
+        for i, x in enumerate(out[day0:], 1):          # gün içi sıra: saat yok, yalnızca sıra (aynı zamanda seed'in blok anahtarı)
+            if x['kind'] != 'holiday': x['time'] = f"{i:02d}"
+            x['text'] = _nodur(x['text']); x['steps'] = [_nodur(st) for st in x['steps']]
     assert ti == len(tasks), (key_prefix, ti, len(tasks))
     return out
 
@@ -81,6 +97,10 @@ if __name__ == "__main__":
     uni['videos'] = {k: dict(name=v['name'], playlist=f"https://www.youtube.com/playlist?list={v['pl']}", why=v['why'], backup=list(v['backup'])) for k, v in tr_videos.SOURCES.items()}
     uni['video_map'] = {course: {str(u): [[t, url] for t, url in tr_videos.videos_for(course, u, 6)] for u in range(1, 16)} for course in ("MATH1001", "PHYS1001", "PHYS1002", "CS1011", "ENEN1001")}
     uni['program_end'] = C.CAL[-1]['end'].isoformat()
+    uni['plan_start'] = C.PLAN_START.isoformat()
+    # plan_version değişince studyhub seed'i planı baştan kurar (kullanıcı verisi olan bloklar hariç) ve lab haftalarını sıfırlar
+    uni['plan_version'] = "2026-10-06-saatsiz"
+    uni['lab_start'] = next(x['start'] for x in C.CAL if x['lab_default']).isoformat()
     json.dump(uni, open(os.path.join(STUDYHUB_DATA, 'university.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     os.makedirs(MAC_OUT, exist_ok=True)
     json.dump(mac_weeks(sh), open(os.path.join(MAC_OUT, 'weeks.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
