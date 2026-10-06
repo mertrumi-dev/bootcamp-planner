@@ -104,7 +104,7 @@ def unistudy_fall(n, u):
     }
 
 # Okulun kaçırılan ilk 3 haftası (üni W1–W3, 14 Eylül – 4 Ekim). Kaan, 6 Ekim 2026: "kaçırdığım konuları hafta sonuna yaymak yerine
-# her güne yayalım". 6–12 Ekim her gün 2 konu (son gün 1), 13–18 Ekim her gün 1 ders kapalı kitap kontrolü: telafi vize kampından
+# her güne yayalım". 7–13 Ekim her gün 2 konu (son gün 1), 14–19 Ekim her gün 1 ders kapalı kitap kontrolü: telafi vize kampından
 # (19 Ekim) önce biter. Sıra: aynı dersin haftaları sırayla (W1 → W2 → W3), her gün bir sayısal + bir sözel ders.
 CU = {"MATH1001": "BUders videosu + LMS dosyası; çözümlü örnekleri kapatıp kendin çöz, sonra 6 problem",
       "PHYS1001": "Rehber Mühendis videosu + LMS dosyası; formülleri karta yaz, 5 problem",

@@ -95,11 +95,11 @@ HOWTO = """
 """
 
 CATCHUP = {
-1: """<strong>Telafi planı — okulun kaçırılan ilk 3 haftası (üni W1–W3, 14 Eylül – 4 Ekim).</strong> Program 6 Ekim Salı başladı. Kaçırılan konular her güne bir "Telafi" görevi olarak dağıtıldı; saat yok, o gün içinde bitir.
+1: """<strong>Telafi planı — okulun kaçırılan ilk 3 haftası (üni W1–W3, 14 Eylül – 4 Ekim).</strong> Program 7 Ekim Çarşamba başladı. Kaçırılan konular her güne bir "Telafi" görevi olarak dağıtıldı; saat yok, o gün içinde bitir.
 <ul>
-<li><strong>6–12 Ekim:</strong> her gün 2 konu (bir sayısal + bir sözel ders), aynı dersin haftaları sırayla (W1 → W2 → W3).</li>
-<li><strong>13–18 Ekim:</strong> her gün bir dersin W1–W3 kapalı kitap kontrolü. Telafi 19 Ekim'de başlayan vize kampından önce biter.</li>
-<li><strong>İlk gün (6 Ekim) ilk iş, 20 dk:</strong> LMS'te her dersin duyurularını ve OBS devamsızlığı kontrol et; kaçırılan quiz/ödev varsa hocaya yaz.</li>
+<li><strong>7–13 Ekim:</strong> her gün 2 konu (bir sayısal + bir sözel ders), aynı dersin haftaları sırayla (W1 → W2 → W3).</li>
+<li><strong>14–19 Ekim:</strong> her gün bir dersin W1–W3 kapalı kitap kontrolü. Son kontrol vize kampının ilk günü (19 Ekim) yapılır.</li>
+<li><strong>İlk gün (7 Ekim) ilk iş, 20 dk:</strong> LMS'te her dersin duyurularını ve OBS devamsızlığı kontrol et; kaçırılan quiz/ödev varsa hocaya yaz.</li>
 </ul>""",
-2: """<strong>Telafi planı:</strong> bu hafta her gün bir dersin W1–W3 kapalı kitap kontrolü var (Telafi 8–13). Doğru çıkmayan konu hata defterine ve vize kampı görevlerine girer.""",
+2: """<strong>Telafi planı:</strong> Salı son kaçırılan konu (Telafi 7); Çarşamba–Pazar her gün bir dersin W1–W3 kapalı kitap kontrolü (Telafi 8–12), son kontrol 19 Ekim Pazartesi (Telafi 13). Doğru çıkmayan konu hata defterine ve vize kampı görevlerine girer.""",
 }
