@@ -95,12 +95,11 @@ HOWTO = """
 """
 
 CATCHUP = {
-1: """<strong>Telafi planı — okulun kaçırılan ilk 3 haftası (üni W1–W3, 14 Eylül – 4 Ekim).</strong> Program 5 Ekim Pazartesi başladı; kaçırılan konular ilk 3 hafta sonuna eklendi, hafta içi ritim değişmez.
+1: """<strong>Telafi planı — okulun kaçırılan ilk 3 haftası (üni W1–W3, 14 Eylül – 4 Ekim).</strong> Program 6 Ekim Salı başladı. Kaçırılan konular her güne bir "Telafi" görevi olarak dağıtıldı; saat yok, o gün içinde bitir.
 <ul>
-<li><strong>1. hafta sonu (10–11 Ekim):</strong> W1–W2. Cumartesi 14:30–16:30 Matematik I limit/süreklilik, Fizik I ölçüm-birimler-vektöre giriş, Fizik II Coulomb; Pazar 17:00–19:00 CS 1001 giriş dosyaları, Etik "what is computing", İngilizce sentence basics.</li>
-<li><strong>2. hafta sonu (17–18 Ekim):</strong> W3 konuları, aynı saatlerde.</li>
-<li><strong>3. hafta sonu (24–25 Ekim, vize kampı):</strong> W1–W3 kapalı kitap kontrolü; doğru çıkmayan konu hata defterine ve vize kampı bloklarına girer.</li>
-<li><strong>İlk gün (5 Ekim) ilk iş, 20 dk:</strong> LMS'te her dersin duyurularını ve OBS devamsızlığı kontrol et; kaçırılan quiz/ödev varsa hocaya yaz.</li>
+<li><strong>6–12 Ekim:</strong> her gün 2 konu (bir sayısal + bir sözel ders), aynı dersin haftaları sırayla (W1 → W2 → W3).</li>
+<li><strong>13–18 Ekim:</strong> her gün bir dersin W1–W3 kapalı kitap kontrolü. Telafi 19 Ekim'de başlayan vize kampından önce biter.</li>
+<li><strong>İlk gün (6 Ekim) ilk iş, 20 dk:</strong> LMS'te her dersin duyurularını ve OBS devamsızlığı kontrol et; kaçırılan quiz/ödev varsa hocaya yaz.</li>
 </ul>""",
-2: """<strong>Telafi planı, 2/3:</strong> bu hafta sonu okulun W3 konuları (Cumartesi sayısal dersler, Pazar CS 1001 / Etik / İngilizce). Gelecek hafta sonu vize kampının ilk hafta sonu; W1–W3 kapalı kitap kontrolüyle telafi kapanır.""",
+2: """<strong>Telafi planı:</strong> bu hafta her gün bir dersin W1–W3 kapalı kitap kontrolü var (Telafi 8–13). Doğru çıkmayan konu hata defterine ve vize kampı görevlerine girer.""",
 }
