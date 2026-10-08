@@ -193,8 +193,16 @@ def _cu_session(k, total, d, c, u, i, n):
     head = f"Telafi {k}/{total} — {COURSE_NAME[c]}, üni W{u}: {d.day} {AY[d.month]} {GUN[d.weekday()]} dersi" + (f" ({i}/{n})" if n > 1 else "") + "."
     topic = f"Konu: {t}." if t else "Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak."
     how = (CU_FIRST if i == 1 else CU_NEXT)[c] + "."
+    links = vids(c, u, 2) if i == 1 else []
+    if i == 1 and not links and c in V.SOURCES:
+        # Bu haftaya eşleşmiş video yok (üni W1 çoğu derste tanıtım haftası): "videoyu izle" deyip linksiz bırakma (Kaan, 8 Ekim:
+        # "akkaya video linki yok"); oynatma listesini ver ve haftanın LMS dosyasına yönlendir.
+        src = V.SOURCES[c]
+        how = (f"Bu haftaya eşleşmiş video yok (W{u} genelde dersin tanıtım haftası): LMS'teki o haftanın slaytını ve syllabus'u oku; "
+               f"{src['name'].split(' — ')[0]} oynatma listesinin ilk videosuyla konuya giriş yapabilirsin.")
+        links = [(f"{src['name']} — oynatma listesi", f"https://www.youtube.com/playlist?list={src['pl']}")]
     done = f"Bitti sayılır: {CU_DONE[c]}. Anlamadığın yeri derste sormak için not al."
-    return dict(blk(" ".join([head, topic, how, done]), vids(c, u, 2) if i == 1 else []), steps=[head, topic, how, done])
+    return dict(blk(" ".join([head, topic, how, done]), links), steps=[head, topic, how, done])
 
 def catchup_days():
     """{tarih: [blok, ...]}: kuyruktaki her ders saati ayrı bir Telafi görevi, sonunda derslere kapalı kitap kontrolü. Saat yok.
