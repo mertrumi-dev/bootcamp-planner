@@ -103,49 +103,81 @@ def unistudy_fall(n, u):
         "sun": sun,
     }
 
-# Okulun kaçırılan ilk 3 haftası (üni W1–W3, 14 Eylül – 4 Ekim). Kaan, 6 Ekim 2026: "kaçırdığım konuları hafta sonuna yaymak yerine
-# her güne yayalım". 7–13 Ekim her gün 2 konu (son gün 1), 14–19 Ekim her gün 1 ders kapalı kitap kontrolü: telafi vize kampından
-# (19 Ekim) önce biter. Sıra: aynı dersin haftaları sırayla (W1 → W2 → W3), her gün bir sayısal + bir sözel ders.
-CU = {"MATH1001": "BUders videosu + LMS dosyası; çözümlü örnekleri kapatıp kendin çöz, sonra 6 problem",
-      "PHYS1001": "Rehber Mühendis videosu + LMS dosyası; formülleri karta yaz, 5 problem",
-      "PHYS1002": "Rehber Mühendis videosu + LMS dosyası; formülleri karta yaz, 5 problem",
-      "CS1001": "LMS ders notunu oku, örnekleri bakmadan yaz ve çalıştır; o haftanın lab ödevi varsa yap",
-      "CS1011": "Akkaya videosu + LMS slaytları; bakmadan 5 maddelik özet yaz",
-      "ENEN1001": "Demirtaş videosu + kitapçıktaki ilgili ünite; konunun kalıbıyla 1 paragraf yaz"}
-CU_CHECK = {"MATH1001": "W2–W3'ten kapalı kitap 6 karışık problem (limit, süreklilik, türev kuralları)",
-            "PHYS1001": "W1–W3'ten kapalı kitap 5 problem (birim/boyut analizi, vektör, serbest düşme)",
-            "PHYS1002": "W2–W3'ten kapalı kitap 4 problem (Coulomb, elektrik alan)",
-            "CS1001": "W3 konularıyla (tipler, değişkenler, casting) bakmadan 3 küçük program yaz ve çalıştır",
-            "CS1011": "W2–W3 kavramlarını (computing, analog/dijital, transistör, kapı) bakmadan 10 madde yaz, slaytlarla karşılaştır",
-            "ENEN1001": "W2–W3 kalıplarıyla (instructional writing, past tense) 1 paragraf yaz, kitapçıktaki örnekle karşılaştır"}
-CU_DAYS = [(("PHYS1001", 1), ("CS1011", 2)), (("MATH1001", 2), ("ENEN1001", 2)), (("PHYS1001", 2), ("CS1001", 2)),
-           (("PHYS1002", 2), ("CS1001", 3)), (("MATH1001", 3), ("PHYS1001", 3)), (("PHYS1002", 3), ("CS1011", 3)), (("ENEN1001", 3),)]
+# Telafi (Kaan, 8 Ekim 2026: "8 ekimden önceki tüm dersleri tek tek telafiye al, telafi 2 hafta ağır telafi olacak").
+# Dönem başından (14 Eylül) 7 Ekim'e kadar yapılan HER teorik ders saati ayrı bir "Telafi" görevi olur (lablar hariç: lab telafi
+# edilemez, raporu hocayla konuşulur). Sıra kronolojik: dersler işlendiği sırayla çalışılır (önce gelen konu sonrakinin temeli).
+# 8–19 Ekim: günde 2–4 ders (Perşembe ders günü uzun → 2; hafta sonu 4). 20–21 Ekim: her derse kapalı kitap kontrolü.
+# Haftalık ders programı (studyhub data/university.json "schedule" ile aynı; lablar hariç). Gün: 0 = Pazartesi.
+CLASS_WEEK = {0: ["CS1011", "CS1001"], 1: ["PHYS1002"], 2: ["PHYS1002"], 3: ["MATH1001", "PHYS1001", "ENEN1001", "CS1001"],
+              4: ["MATH1001", "PHYS1001", "CS1001"]}
+SEMESTER_START = __import__("datetime").date(2026, 9, 14)   # üni W1 Pazartesi
+CU_FIRST = {"MATH1001": "BUders videosunu izle (1.25x), LMS'teki o haftanın dosyasını oku; çözümlü örnekleri kapatıp kendin çöz, sonra 4 problem",
+            "PHYS1001": "Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 4 problem",
+            "PHYS1002": "Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 3 problem",
+            "CS1001": "LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır",
+            "CS1011": "Akkaya videosu + LMS slaytları; bakmadan 5 maddelik özet yaz",
+            "ENEN1001": "Demirtaş videosu + kitapçıktaki ilgili ünite; ünitenin alıştırmalarını yap"}
+CU_NEXT = {"MATH1001": "aynı konunun devamı: LMS'te kalan dosya/örnekler, sonra 5 problem (önce kolaydan zora)",
+           "PHYS1001": "aynı konunun devamı: kalan örnekler + 4 problem; yanlışlar hata defterine",
+           "PHYS1002": "aynı konunun devamı: LMS'teki 'Examples' dosyaları + 3 problem; yanlışlar hata defterine",
+           "CS1001": "aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap",
+           "CS1011": "aynı konunun devamı: slaytlardaki kavramları kendi cümlenle anlat (5 madde)",
+           "ENEN1001": "aynı ünitenin devamı: konunun kalıbıyla 1 paragraf yaz"}
+CU_DONE = {"MATH1001": "problemler çözüldü, takıldığın soru işaretlendi", "PHYS1001": "formül kartı + problemler bitti",
+           "PHYS1002": "formül kartı + problemler bitti", "CS1001": "kodlar bakmadan çalışıyor",
+           "CS1011": "özet slaytlarla karşılaştırıldı", "ENEN1001": "alıştırmalar/paragraf bitti"}
+CU_CHECK = {"MATH1001": "W1–W4'ten kapalı kitap 6 karışık problem (limit, süreklilik, türev kuralları, uygulamalar)",
+            "PHYS1001": "W1–W4'ten kapalı kitap 5 problem (birim/boyut analizi, vektör, 1 boyutta hareket)",
+            "PHYS1002": "W1–W4'ten kapalı kitap 4 problem (Coulomb, elektrik alan, Gauss)",
+            "CS1001": "W1–W4 konularıyla (tipler, değişkenler, casting, koşullar) bakmadan 3 küçük program yaz ve çalıştır",
+            "CS1011": "W1–W4 kavramlarını (computing, analog/dijital, transistör, kapılar) bakmadan 10 madde yaz, slaytlarla karşılaştır",
+            "ENEN1001": "W1–W4 kalıplarıyla 1 paragraf yaz, kitapçıktaki örnekle karşılaştır"}
 CU_CHECK_ORDER = ("MATH1001", "PHYS1001", "PHYS1002", "CS1001", "CS1011", "ENEN1001")
-CU_TOTAL = len(CU_DAYS) + len(CU_CHECK_ORDER)
+CU_LOAD = {0: 3, 1: 3, 2: 3, 3: 2, 4: 3, 5: 4, 6: 4}       # gün başına telafi dersi (hafta içi gün → adet)
+CU_CHECK_PER_DAY = 3
+GUN = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
+AY = ["", "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 
-def _cu_part(c, u):
+def missed_sessions():
+    """[(tarih, ders, üni haftası, haftadaki sıra, haftadaki ders sayısı)] — dönem başından PLAN_START'a kadar, tatiller hariç."""
+    import datetime as _d
+    out = []; d = SEMESTER_START
+    while d < C.PLAN_START:
+        if d not in C.HOLIDAYS:
+            for c in CLASS_WEEK.get(d.weekday(), []):
+                out.append([d, c, (d - SEMESTER_START).days // 7 + 1])
+        d += _d.timedelta(days=1)
+    for x in out:                                  # aynı dersin aynı haftadaki kaçıncı saati
+        same = [y for y in out if y[1] == x[1] and y[2] == x[2]]
+        x += [same.index(x) + 1, len(same)]
+    return [tuple(x) for x in out]
+
+def _cu_session(k, total, d, c, u, i, n):
     t = SYL[c].get(u)
-    if t: return f"{COURSE_NAME[c]} (W{u}: {t}): {CU[c]}"
-    return f"{COURSE_NAME[c]} (W{u}): syllabus'ta konu yok — LMS'teki ilk hafta dosyalarını ve duyuruları oku"
+    head = f"Telafi {k}/{total} — {COURSE_NAME[c]}, üni W{u}: {d.day} {AY[d.month]} {GUN[d.weekday()]} dersi" + (f" ({i}/{n})" if n > 1 else "") + "."
+    topic = f"Konu: {t}." if t else "Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak."
+    how = (CU_FIRST if i == 1 else CU_NEXT)[c] + "."
+    done = f"Bitti sayılır: {CU_DONE[c]}. Anlamadığın yeri derste sormak için not al."
+    return dict(blk(" ".join([head, topic, how, done]), vids(c, u, 2) if i == 1 else []), steps=[head, topic, how, done])
 
 def catchup_days():
-    """{tarih: [blok, ...]}: kaçırılan W1–W3 konuları, plan başlangıcından itibaren her güne bir 'Telafi' görevi.
-    Saat yok; o gün içinde bitirilir."""
+    """{tarih: [blok, ...]}: kaçırılan her ders saati ayrı bir Telafi görevi; sonra derslere kapalı kitap kontrolü. Saat yok."""
     import datetime as _d
-    out = {}; d0 = C.PLAN_START
-    for i, sel in enumerate(CU_DAYS):
-        head = f"Telafi {i + 1}/{CU_TOTAL} — okulun kaçırılan konuları."
-        parts = [_cu_part(c, u) + "." for c, u in sel]
-        tail = "Anlamadığın yerleri derste sormak için not al."
-        links = dedupe([l for c, u in sel for l in vids(c, u, 2)])
-        out[d0 + _d.timedelta(days=i)] = dict(blk(" ".join([head] + parts + [tail]), links), steps=[head] + parts + [tail])
-    for j, c in enumerate(CU_CHECK_ORDER):
-        i = len(CU_DAYS) + j
-        head = f"Telafi {i + 1}/{CU_TOTAL} — W1–W3 kapalı kitap kontrolü: {COURSE_NAME[c]}."
-        body = f"{CU_CHECK[c]}."
-        tail = ("Doğru çıkmayan konu → hata defteri + videosunu tekrar izle." +
-                (" Telafi bununla kapanır; kalan eksikler vize kampı görevlerine girer." if i + 1 == CU_TOTAL else ""))
-        out[d0 + _d.timedelta(days=i)] = dict(blk(" ".join([head, body, tail])), steps=[head, body, tail])
+    ses = missed_sessions(); total = len(ses) + len(CU_CHECK_ORDER)
+    out = {}; d = C.PLAN_START; k = 0
+    while k < len(ses):
+        take = ses[k:k + CU_LOAD[d.weekday()]]
+        out[d] = [_cu_session(k + j + 1, total, *x) for j, x in enumerate(take)]
+        k += len(take); d += _d.timedelta(days=1)
+    for j in range(0, len(CU_CHECK_ORDER), CU_CHECK_PER_DAY):
+        lst = []
+        for m, c in enumerate(CU_CHECK_ORDER[j:j + CU_CHECK_PER_DAY]):
+            idx = len(ses) + j + m + 1
+            head = f"Telafi {idx}/{total} — kapalı kitap kontrolü: {COURSE_NAME[c]}."
+            body = f"{CU_CHECK[c]}."
+            tail = "Doğru çıkmayan konu → hata defteri + videosunu tekrar izle." + (" Telafi bununla kapanır; kalan eksikler vize kampı görevlerine girer." if idx == total else "")
+            lst.append(dict(blk(" ".join([head, body, tail])), steps=[head, body, tail]))
+        out[d] = lst; d += _d.timedelta(days=1)
     return out
 
 def uni_note_fall(n, u):

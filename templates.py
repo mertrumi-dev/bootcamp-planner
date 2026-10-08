@@ -100,9 +100,9 @@ DAYNAMES = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"
 WEEK_TEMPLATES = {
     "FALL_A":  ["fall_mon_A", "fall_tue", "fall_wed", "fall_thu", "fall_fri", "fall_sat_A", "fall_sun"],
     "FALL_B":  ["fall_mon_B", "fall_tue", "fall_wed", "fall_thu", "fall_fri", "fall_sat_B", "fall_sun"],
-    # Planın ilk haftası (7 Ekim Çarşamba başlar): Pazartesi ve Salı plan dışı (None)
-    "FALL_A_START": [None, None, "fall_wed", "fall_thu", "fall_fri", "fall_sat_A", "fall_sun"],
-    "FALL_B_START": [None, None, "fall_wed", "fall_thu", "fall_fri", "fall_sat_B", "fall_sun"],
+    # Planın ilk haftası (8 Ekim Perşembe başlar): Pazartesi–Çarşamba plan dışı (None)
+    "FALL_A_START": [None, None, None, "fall_thu", "fall_fri", "fall_sat_A", "fall_sun"],
+    "FALL_B_START": [None, None, None, "fall_thu", "fall_fri", "fall_sat_B", "fall_sun"],
     "VIZE_LITE_HOL": ["fall_mon_A", "fall_tue", "fall_wed", "holiday", "fall_fri", "exam_day", "exam_sun"],
     "EXAM":    ["exam_day"] * 6 + ["exam_sun"],
     "EXAM_SAT_FREE": ["exam_day"] * 5 + ["break_sat", "break_sun"],

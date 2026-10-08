@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Takvim: 7 Ekim 2026 Çarşamba'dan itibaren (Kaan, 7 Ekim 2026: "07 ekim çarşamba başlatalım") her takvim haftası ya bir İÇERİK haftası (40 bootcamp haftasından biri)
+"""Takvim: 8 Ekim 2026 Perşembe'den itibaren (Kaan, 8 Ekim 2026: "8 ekim günü başlangıç yap") her takvim haftası ya bir İÇERİK haftası (40 bootcamp haftasından biri)
 ya da bir KAMP haftasıdır (vize/final öncesi 2 hafta + sınav haftaları: bootcamp durur, yalnızca üniversite).
 
 Kural (Kaan, 29 Eylül 2026): "vize ve finallerin 2 hafta öncesini tamamen bootcamp durdurup derslere ayır;
@@ -9,10 +9,10 @@ bahar 22 Şubat · bahar vize 10–18 Nisan · dersler 4 Haziran'da biter · bah
 import datetime as _dt
 
 START = _dt.date(2026, 9, 28)          # takvim haftası 1 (Pazartesi); kamp numaraları buna göre sabit
-# Plan 7 Ekim Çarşamba başlar (Kaan, 7 Ekim 2026: "07 ekim çarşamba başlatalım"; önceki deneme 6 Ekim Salı idi). Takvim haftası 2'nin
-# Pazartesi–Salı'sı (5–6 Ekim) plan dışı: o haftanın şablonu "_START" sürümüdür (Pzt–Salı boş), bootcamp görevleri kalan günlere sığar.
-PLAN_START = _dt.date(2026, 10, 7)
-# Okulun kaçırılan W1–W3 konuları artık hafta sonlarına değil, 7 Ekim'den itibaren her güne yayılır (uni_sync.catchup_days).
+# Plan 8 Ekim Perşembe başlar (Kaan, 8 Ekim 2026: "8 ekim günü başlangıç yap ... bootcampi de en başa al"; önceki denemeler 6 ve 7 Ekim).
+# Takvim haftası 2'nin Pazartesi–Çarşamba'sı (5–7 Ekim) plan dışı: o haftanın şablonu "_START" sürümüdür (Pzt–Çar boş), bootcamp görevleri kalan günlere sığar.
+PLAN_START = _dt.date(2026, 10, 8)
+# 8 Ekim'den önceki her teorik ders saati ayrı bir Telafi görevi; 8–21 Ekim arası iki haftalık ağır telafi (uni_sync.catchup_days).
 # Lab haftaları: Fizik lab 5 Ekim Pazartesi yapıldı (Kaan) → çift numaralı takvim haftaları lab haftası (5, 19 Ekim, ...).
 LAB_PARITY = 0
 TRM = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
