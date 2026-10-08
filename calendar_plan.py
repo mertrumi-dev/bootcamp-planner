@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Takvim: 6 Ekim 2026 Salı'dan itibaren (Kaan, 6 Ekim 2026: "6 Ekim salı başlangıç olarak bu tarihi al") her takvim haftası ya bir İÇERİK haftası (40 bootcamp haftasından biri)
+"""Takvim: 8 Ekim 2026 Perşembe'den itibaren (Kaan, 8 Ekim 2026: "8 ekim günü başlangıç yap") her takvim haftası ya bir İÇERİK haftası (40 bootcamp haftasından biri)
 ya da bir KAMP haftasıdır (vize/final öncesi 2 hafta + sınav haftaları: bootcamp durur, yalnızca üniversite).
 
 Kural (Kaan, 29 Eylül 2026): "vize ve finallerin 2 hafta öncesini tamamen bootcamp durdurup derslere ayır;
@@ -9,12 +9,15 @@ bahar 22 Şubat · bahar vize 10–18 Nisan · dersler 4 Haziran'da biter · bah
 import datetime as _dt
 
 START = _dt.date(2026, 9, 28)          # takvim haftası 1 (Pazartesi); kamp numaraları buna göre sabit
-# Plan 6 Ekim Salı başlar (Kaan, 6 Ekim 2026: "bugün 6 Ekim salı başlangıç olarak bu tarihi al"). Takvim haftası 2'nin
-# Pazartesi'si (5 Ekim) plan dışı: o haftanın şablonu "_START" sürümüdür (Pazartesi boş), bootcamp görevleri kalan günlere sığar.
-PLAN_START = _dt.date(2026, 10, 6)
-# Okulun kaçırılan W1–W3 konuları artık hafta sonlarına değil, 6 Ekim'den itibaren her güne yayılır (uni_sync.catchup_days).
-# Lab haftaları: Fizik lab 5 Ekim Pazartesi yapıldı (Kaan) → çift numaralı takvim haftaları lab haftası (5, 19 Ekim, ...).
+# Plan 8 Ekim Perşembe başlar (Kaan, 8 Ekim 2026: "8 ekim günü başlangıç yap ... bootcampi de en başa al"; önceki denemeler 6 ve 7 Ekim).
+# Takvim haftası 2'nin Pazartesi–Çarşamba'sı (5–7 Ekim) plan dışı: o haftanın şablonu "_START" sürümüdür (Pzt–Çar boş), bootcamp görevleri kalan günlere sığar.
+PLAN_START = _dt.date(2026, 10, 8)
+# 8 Ekim'den önceki her teorik ders saati ayrı bir Telafi görevi; 8–21 Ekim arası iki haftalık ağır telafi (uni_sync.catchup_days).
+# Lab haftaları (Kaan, 8 Ekim 2026): iki lab ayrı sırayla, iki haftada bir.
+#   Fizik I Lab (Pzt, PHYL 1001): 5 Ekim yapıldı → çift numaralı takvim haftaları (5, 19 Ekim, 2 Kasım ...)  → lab_default
+#   Fizik II Lab (Per, PHYL 1002): 1 Ekim yapıldı → tek numaralı takvim haftaları (1, 15, 29 Ekim ...)      → lab2_default
 LAB_PARITY = 0
+LAB2_PARITY = 1
 TRM = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
 
 # Kamp haftaları: takvim haftası numarası -> (sınav türü, dönem, kamp içi sıra, toplam, ders var mı, sınav haftası mı)
@@ -103,14 +106,15 @@ def camp_template(c):
     return "CAMP_CLASS"
 
 def build():
-    """[{c, kind, n|camp, start, end, dates, semester, uni_week, template, holidays, lab_default}]"""
+    """[{c, kind, n|camp, start, end, dates, semester, uni_week, template, holidays, lab_default, lab2_default}]"""
     out = []; n = 0; c = 0
     while n < 40:
         c += 1
         a, b = week_dates(c)
         if b < PLAN_START: continue
         base = dict(c=c, start=a, end=b, dates=date_str(c), semester=semester_of(c), uni_week=uni_week_of(c),
-                    holidays=holidays_in(c), classes=has_classes(c), lab_default=(has_classes(c) and c % 2 == LAB_PARITY))
+                    holidays=holidays_in(c), classes=has_classes(c), lab_default=(has_classes(c) and c % 2 == LAB_PARITY),
+                    lab2_default=(has_classes(c) and c % 2 == LAB2_PARITY))
         if c in CAMPS:
             exam, sem, idx, total, classes, examweek = CAMPS[c]
             base.update(kind="camp", camp=dict(exam=exam, sem=sem, idx=idx, total=total, classes=classes, examweek=examweek,

@@ -142,7 +142,7 @@ def render_day(sec_id, cal, di, pattern, slot_iter, us_txt, key_prefix, generic)
 def lab_ui_for(cal, key):
     has_lab_ui = cal['classes'] and cal['semester'] in ('fall', 'spring')
     if not has_lab_ui: return '<span class="labtoggle muted">Bu hafta üniversite dersi/labı yok</span>'
-    return f'<label class="labtoggle"><input type="checkbox" class="lab-switch" data-week="{key}" {"checked" if cal["lab_default"] else ""}><span class="sw"></span>Lab haftası (Pzt Fizik I Lab, Per Fizik II Lab 09:00–12:00)</label>'
+    return f'<label class="labtoggle"><input type="checkbox" class="lab-switch" data-week="{key}" {"checked" if cal["lab_default"] else ""}><span class="sw"></span>Lab haftası (Pzt Fizik I Lab ya da Per Fizik II Lab, 09:00–12:00; iki lab haftalık dönüşümlü)</label>'
 
 def render_camp(cal):
     _HOW_SEEN.clear()
@@ -376,7 +376,7 @@ front = f'''
 <section class="front" id="lab">
 <h2>5. Lab haftası sistemi</h2>
 <p>Fizik laboratuvarları iki haftada bir yapılır ve tarihleri değişebilir. Bu nedenle plan iki ayrı müfredat değil, tek bir öğrenme hattı ve bir anahtar kullanır: her haftanın başındaki <strong>"Lab haftası"</strong> anahtarı açıldığında Pazartesi 09:00–12:00 Fizik I Lab ve Perşembe 09:00–12:00 Fizik II Lab blokları takvime girer; Pazartesi 09:30 bootcamp bloğu Cumartesi 14:00'e kayar (Cumartesi'de üçüncü blok olarak yapılır), Perşembe 17:30 bloğu lab raporuna dönüşür ve içindeki bootcamp görevi Cumartesi'ye eklenir. Haftalık bootcamp yükü lab haftasında yaklaşık 1–1.5 saat azalır; hiçbir konu atlanmaz.</p>
-<p>Varsayılan olarak 12 Ekim haftasından başlayarak iki haftada bir lab haftası işaretlenmiştir (12 Ekim, 26 Ekim, 9 Kasım, ...). Lab günü değişirse ilgili haftanın anahtarını değiştirmen yeterlidir; seçim tarayıcıda kalır. Perşembe Fizik II Lab'ı Matematik I (09:00–11:00) ve Fizik I (11:00–13:00) ile çakışmaktadır; lab haftasında bu çakışmayı bölümle teyit et ve kaçırılan dersin konusunu Perşembe akşam bloğunda tamamla.</p>
+<p>İki lab dönüşümlü, ikisi de iki haftada bir: Fizik I Lab (Pazartesi) 5 Ekim, 19 Ekim, 2 Kasım, ...; Fizik II Lab (Perşembe) 1 Ekim, 15 Ekim, 29 Ekim, ... Bu sayfadaki anahtar Fizik I Lab haftalarını işaretler; studyhub iki labı ayrı gösterir. Lab günü değişirse ilgili haftanın anahtarını değiştirmen yeterlidir; seçim tarayıcıda kalır. Perşembe Fizik II Lab'ı Matematik I (09:00–11:00) ve Fizik I (11:00–13:00) ile çakışmaktadır; lab haftasında bu çakışmayı bölümle teyit et ve kaçırılan dersin konusunu Perşembe akşam bloğunda tamamla.</p>
 </section>
 
 <section class="front" id="exam">
