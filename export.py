@@ -63,7 +63,7 @@ def studyhub_weeks():
             us_txt = dict(US_DEFAULT_SPRING if w['semester'] == 'spring' else US_DEFAULT_FALL); us_txt.update(w.get('unistudy', {}))
             out.append(dict(n=w['n'], kind="content", title=w['title'], dates=w['dates'], start=x['start'].isoformat(), template=w['template'], month=w['month'], semester=w['semester'],
                             badge=w['badge'], plain=B.PLAIN[w['n']], goal=w['goal'], why=w['why'], topics=w['topics'], resources=[[B.R[r][0], B.R[r][1], note] for r, note in w['resources']],
-                            practice=w['practice'], counts=w['counts'], assignment=w['assignment'], project=w['project'], uni=w['uni'], gate=w['gate'], lab_default=x['lab_default'],
+                            practice=w['practice'], counts=w['counts'], assignment=w['assignment'], project=w['project'], uni=w['uni'], gate=w['gate'], lab_default=x['lab_default'], lab2_default=x['lab2_default'],
                             catchup=B.CATCHUP.get(w['n']), blocks=blocks_for(x, w['tasks'], us_txt, f"w{w['n']}")))
         else:
             cp = x['camp']; ph = uni_sync.PHASE[cp['idx']]
@@ -72,7 +72,7 @@ def studyhub_weeks():
                             dates=x['dates'], start=x['start'].isoformat(), template=x['template'], month=0, semester=x['semester'], badge=C.badge_for(x), plain=uni_sync.camp_note(x),
                             goal=f"{ph[0]}: {ph[1]}.", why="3.70 hedefi: sınavdan 2 hafta önce bootcamp durur; içerik haftaları ertelenir, kaybolmaz.", topics=[], resources=[[v['name'], f"https://www.youtube.com/playlist?list={v['pl']}", v['why']] for v in tr_videos.SOURCES.values()],
                             practice=[], counts={"exercises": 0, "problems": 0, "assignments": 0, "projects": 0}, assignment="Yok (kamp)", project="Yok (kamp)", uni=uni_sync.camp_note(x), gate=["Her günün 3–4 üniversite bloğu yapıldı", "Hata defteri güncel", "Sınav programına göre sıra güncellendi"],
-                            lab_default=x['lab_default'], catchup=None, blocks=blocks_for(x, tasks, us_txt, f"k{x['c']}")))
+                            lab_default=x['lab_default'], lab2_default=x['lab2_default'], catchup=None, blocks=blocks_for(x, tasks, us_txt, f"k{x['c']}")))
     return out
 
 def mac_weeks(sh):
@@ -99,7 +99,7 @@ if __name__ == "__main__":
     uni['program_end'] = C.CAL[-1]['end'].isoformat()
     uni['plan_start'] = C.PLAN_START.isoformat()
     # plan_version değişince studyhub seed'i planı baştan kurar (kullanıcı verisi olan bloklar hariç) ve lab haftalarını sıfırlar
-    uni['plan_version'] = "2026-10-08-telafi"
+    uni['plan_version'] = "2026-10-08-lab"
     uni['lab_start'] = next(x['start'] for x in C.CAL if x['lab_default']).isoformat()
     json.dump(uni, open(os.path.join(STUDYHUB_DATA, 'university.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     os.makedirs(MAC_OUT, exist_ok=True)
