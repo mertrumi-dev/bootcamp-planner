@@ -3,6 +3,7 @@
 Üniversite haftası artık takvimden gelir (calendar_plan.uni_week_of): güz takvim haftası c → üni W(c+2)."""
 import calendar_plan as C
 import tr_videos as V
+import day_clock
 
 # CS 1001 gerçek ilerleme (Kaan, 8 Ekim 2026: "chapter 4'ü işliyor, while'dan"): ders LMS syllabus'ından bir hafta önde.
 # W1–W4 derste işlenene göre düzeltildi; W5–W7 bu hıza göre tahmini; W8'den sonrası (quiz/vize tarihleri sabit) syllabus'taki gibi.
@@ -106,10 +107,12 @@ def unistudy_fall(n, u):
         "sun": sun,
     }
 
-# Telafi (Kaan, 8 Ekim 2026: "8 ekimden önceki tüm dersleri tek tek telafiye al, telafi 2 hafta ağır telafi olacak").
-# Dönem başından (14 Eylül) 7 Ekim'e kadar yapılan HER teorik ders saati ayrı bir "Telafi" görevi olur (lablar hariç: lab telafi
-# edilemez, raporu hocayla konuşulur). Sıra kronolojik: dersler işlendiği sırayla çalışılır (önce gelen konu sonrakinin temeli).
-# 8–19 Ekim: günde 2–4 ders (Perşembe ders günü uzun → 2; hafta sonu 4). 20–21 Ekim: her derse kapalı kitap kontrolü.
+# Telafi (Kaan, 8 Ekim 2026: "8 ekimden önceki tüm dersleri tek tek telafiye al"; aynı gün akşam: "önce telafileri yapalım,
+# telafi bitince günden devam edeceğiz"). Dönem başından (14 Eylül) itibaren yapılan HER teorik ders saati sırayla bir "Telafi"
+# görevi olur (lablar hariç: lab telafi edilemez, raporu hocayla konuşulur). Telafi sürerken günlük "Bugünün tekrarı / Yarına
+# hazırlık" ve hafta sonu tekrar blokları YOKTUR: okul çalışma zamanının tamamı telafiye gider (bootcamp aynen devam eder).
+# Kuyruk "yakalama" (chase) mantığıyla kurulur: telafi sürerken işlenen yeni dersler de kuyruğun sonuna eklenir, kuyruk
+# bugüne yetişince biter. Ardından her derse kapalı kitap kontrolü, sonra günlük tekrar/hazırlık düzeni başlar.
 # Haftalık ders programı (studyhub data/university.json "schedule" ile aynı; lablar hariç). Gün: 0 = Pazartesi.
 CLASS_WEEK = {0: ["CS1011", "CS1001"], 1: ["PHYS1002"], 2: ["PHYS1002"], 3: ["MATH1001", "PHYS1001", "ENEN1001", "CS1001"],
               4: ["MATH1001", "PHYS1001", "CS1001"]}
@@ -129,31 +132,61 @@ CU_NEXT = {"MATH1001": "aynı konunun devamı: LMS'te kalan dosya/örnekler, son
 CU_DONE = {"MATH1001": "problemler çözüldü, takıldığın soru işaretlendi", "PHYS1001": "formül kartı + problemler bitti",
            "PHYS1002": "formül kartı + problemler bitti", "CS1001": "kodlar bakmadan çalışıyor",
            "CS1011": "özet slaytlarla karşılaştırıldı", "ENEN1001": "alıştırmalar/paragraf bitti"}
-CU_CHECK = {"MATH1001": "W1–W4'ten kapalı kitap 6 karışık problem (limit, süreklilik, türev kuralları, uygulamalar)",
-            "PHYS1001": "W1–W4'ten kapalı kitap 5 problem (birim/boyut analizi, vektör, 1 boyutta hareket)",
-            "PHYS1002": "W1–W4'ten kapalı kitap 4 problem (Coulomb, elektrik alan, Gauss)",
-            "CS1001": "W1–W4 konularıyla (tipler, değişkenler, casting, koşullar) bakmadan 3 küçük program yaz ve çalıştır",
-            "CS1011": "W1–W4 kavramlarını (computing, analog/dijital, transistör, kapılar) bakmadan 10 madde yaz, slaytlarla karşılaştır",
-            "ENEN1001": "W1–W4 kalıplarıyla 1 paragraf yaz, kitapçıktaki örnekle karşılaştır"}
+CU_CHECK = {"MATH1001": "kapalı kitap 6 karışık problem (limit, süreklilik, türev kuralları, uygulamalar)",
+            "PHYS1001": "kapalı kitap 5 problem (birim/boyut analizi, vektör, hareket)",
+            "PHYS1002": "kapalı kitap 4 problem (Coulomb, elektrik alan, Gauss)",
+            "CS1001": "bakmadan 3 küçük program yaz ve çalıştır (tipler, koşullar, döngüler)",
+            "CS1011": "kavramları bakmadan 10 madde yaz, slaytlarla karşılaştır",
+            "ENEN1001": "kalıplarla 1 paragraf yaz, kitapçıktaki örnekle karşılaştır"}
 CU_CHECK_ORDER = ("MATH1001", "PHYS1001", "PHYS1002", "CS1001", "CS1011", "ENEN1001")
-CU_LOAD = {0: 3, 1: 3, 2: 3, 3: 2, 4: 3, 5: 4, 6: 4}       # gün başına telafi dersi (hafta içi gün → adet)
+# Gün başına telafi dersi (Kaan, 8 Ekim: "yoğun çalışıp yakalayalım", tempo kartında "Çok yoğun"): hafta içi 7,
+# Perşembe (7 saat ders) 5, hafta sonu 9 üst sınır; asıl sınır günün boş saatleri (day_clock.free_slots). İlk gün en çok 3.
+CU_LOAD = {0: 7, 1: 7, 2: 7, 3: 5, 4: 7, 5: 9, 6: 9}
+CU_FIRST_DAY_LOAD = 3
 CU_CHECK_PER_DAY = 3
 GUN = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
 AY = ["", "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 
-def missed_sessions():
-    """[(tarih, ders, üni haftası, haftadaki sıra, haftadaki ders sayısı)] — dönem başından PLAN_START'a kadar, tatiller hariç."""
+def _sessions_on(d):
+    """O gün işlenen teorik dersler [(tarih, ders, üni haftası)]; tatil ve dönem öncesi boş."""
+    if d < SEMESTER_START or d in C.HOLIDAYS: return []
+    return [(d, c, (d - SEMESTER_START).days // 7 + 1) for c in CLASS_WEEK.get(d.weekday(), [])]
+
+def _with_index(ses):
+    """Her derse (haftadaki kaçıncı saati, haftadaki saat sayısı) ekler."""
+    out = []
+    for x in ses:
+        same = [y for y in ses if y[1] == x[1] and y[2] == x[2]]
+        out.append(tuple(x) + (same.index(x) + 1, len(same)))
+    return out
+
+def chase_schedule():
+    """[(gün, [öğe, ...])]: PLAN_START'tan itibaren her gün kuyruktan CU_LOAD kadar öğe alınır; o güne kadar işlenen
+    dersler (o günkü dahil) kuyruğa girer. Öğe = ("s", (tarih, ders, hafta, i, n)) ders telafisi ya da ("c", ders) kapalı kitap
+    kontrolü. Birikmiş dersler ilk kez bitince kontroller kuyruğa eklenir; kuyruk tamamen boşalınca (bugüne yetişildi) biter."""
     import datetime as _d
-    out = []; d = SEMESTER_START
+    queue = []; d = SEMESTER_START
     while d < C.PLAN_START:
-        if d not in C.HOLIDAYS:
-            for c in CLASS_WEEK.get(d.weekday(), []):
-                out.append([d, c, (d - SEMESTER_START).days // 7 + 1])
+        queue += _sessions_on(d); d += _d.timedelta(days=1)
+    days = []; d = C.PLAN_START; seen = []; checks = False
+    while True:
+        queue += _sessions_on(d)
+        n = min(CU_FIRST_DAY_LOAD if d == C.PLAN_START else CU_LOAD[d.weekday()], len(day_clock.free_slots(d)))   # saat düzeninde boş yer kadar
+        take = []
+        while len(take) < n and queue:
+            x = queue.pop(0); take.append(x)
+            if not queue and not checks:
+                queue += [("c", c) for c in CU_CHECK_ORDER]; checks = True
+        days.append((d, take)); seen += [x for x in take if x[0] != "c"]
         d += _d.timedelta(days=1)
-    for x in out:                                  # aynı dersin aynı haftadaki kaçıncı saati
-        same = [y for y in out if y[1] == x[1] and y[2] == x[2]]
-        x += [same.index(x) + 1, len(same)]
-    return [tuple(x) for x in out]
+        if not queue and checks: break
+        assert d < C.PLAN_START + _d.timedelta(days=60), "telafi kuyruğu bitmiyor: CU_LOAD çok düşük"
+    idx = {x[:3]: x for x in _with_index(seen)}
+    return [(day, [x if x[0] == "c" else ("s", idx[x[:3]]) for x in take]) for day, take in days]
+
+def missed_sessions():
+    """Telafi kuyruğundaki bütün dersler (yakalama dahil), işlendiği sırayla."""
+    return [x for _, take in chase_schedule() for t, x in take if t == "s"]
 
 def _cu_session(k, total, d, c, u, i, n):
     t = SYL[c].get(u)
@@ -164,23 +197,29 @@ def _cu_session(k, total, d, c, u, i, n):
     return dict(blk(" ".join([head, topic, how, done]), vids(c, u, 2) if i == 1 else []), steps=[head, topic, how, done])
 
 def catchup_days():
-    """{tarih: [blok, ...]}: kaçırılan her ders saati ayrı bir Telafi görevi; sonra derslere kapalı kitap kontrolü. Saat yok."""
-    import datetime as _d
-    ses = missed_sessions(); total = len(ses) + len(CU_CHECK_ORDER)
-    out = {}; d = C.PLAN_START; k = 0
-    while k < len(ses):
-        take = ses[k:k + CU_LOAD[d.weekday()]]
-        out[d] = [_cu_session(k + j + 1, total, *x) for j, x in enumerate(take)]
-        k += len(take); d += _d.timedelta(days=1)
-    for j in range(0, len(CU_CHECK_ORDER), CU_CHECK_PER_DAY):
+    """{tarih: [blok, ...]}: kuyruktaki her ders saati ayrı bir Telafi görevi, sonunda derslere kapalı kitap kontrolü. Saat yok.
+    Bu tarihlerde günlük tekrar/hazırlık blokları üretilmez (export.py)."""
+    sched = chase_schedule()
+    total = sum(len(t) for _, t in sched)
+    flat = [it for _, t in sched for it in t]
+    first_c = next(i for i, it in enumerate(flat) if it[0] == "c")
+    last_w = max(x[2] for kind, x in flat[:first_c] if kind == "s")      # kontrol, o ana kadar çalışılan haftaları kapsar
+    out = {}; k = 0
+    for d, take in sched:
         lst = []
-        for m, c in enumerate(CU_CHECK_ORDER[j:j + CU_CHECK_PER_DAY]):
-            idx = len(ses) + j + m + 1
-            head = f"Telafi {idx}/{total} — kapalı kitap kontrolü: {COURSE_NAME[c]}."
-            body = f"{CU_CHECK[c]}."
-            tail = "Doğru çıkmayan konu → hata defteri + videosunu tekrar izle." + (" Telafi bununla kapanır; kalan eksikler vize kampı görevlerine girer." if idx == total else "")
+        for kind, x in take:
+            k += 1
+            if kind == "s":
+                lst.append(_cu_session(k, total, *x)); continue
+            c = x
+            head = f"Telafi {k}/{total} — kapalı kitap kontrolü: {COURSE_NAME[c]}."
+            body = f"W1–W{last_w}: {CU_CHECK[c]}."
+            tail = "Doğru çıkmayan konu → hata defteri + videosunu tekrar izle."
             lst.append(dict(blk(" ".join([head, body, tail])), steps=[head, body, tail]))
-        out[d] = lst; d += _d.timedelta(days=1)
+        if k == total:
+            last = lst[-1]; extra = " Telafi bununla kapanır; yarından itibaren günlük tekrar/hazırlık başlar."
+            last["steps"][-1] += extra; last["text"] += extra
+        out[d] = lst
     return out
 
 def uni_note_fall(n, u):

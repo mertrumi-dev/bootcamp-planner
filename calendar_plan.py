@@ -12,7 +12,7 @@ START = _dt.date(2026, 9, 28)          # takvim haftası 1 (Pazartesi); kamp num
 # Plan 8 Ekim Perşembe başlar (Kaan, 8 Ekim 2026: "8 ekim günü başlangıç yap ... bootcampi de en başa al"; önceki denemeler 6 ve 7 Ekim).
 # Takvim haftası 2'nin Pazartesi–Çarşamba'sı (5–7 Ekim) plan dışı: o haftanın şablonu "_START" sürümüdür (Pzt–Çar boş), bootcamp görevleri kalan günlere sığar.
 PLAN_START = _dt.date(2026, 10, 8)
-# 8 Ekim'den önceki her teorik ders saati ayrı bir Telafi görevi; 8–21 Ekim arası iki haftalık ağır telafi (uni_sync.catchup_days).
+# Dönem başından itibaren her teorik ders saati sırayla bir Telafi görevi; kuyruk bugüne yetişene kadar (21 Ekim) günlük tekrar/hazırlık yok (uni_sync.catchup_days).
 # Lab haftaları (Kaan, 8 Ekim 2026): iki lab ayrı sırayla, iki haftada bir.
 #   Fizik I Lab (Pzt, PHYL 1001): 5 Ekim yapıldı → çift numaralı takvim haftaları (5, 19 Ekim, 2 Kasım ...)  → lab_default
 #   Fizik II Lab (Per, PHYL 1002): 1 Ekim yapıldı → tek numaralı takvim haftaları (1, 15, 29 Ekim ...)      → lab2_default
