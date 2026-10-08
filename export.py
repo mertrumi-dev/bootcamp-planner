@@ -97,6 +97,8 @@ if __name__ == "__main__":
     uni['videos'] = {k: dict(name=v['name'], playlist=f"https://www.youtube.com/playlist?list={v['pl']}", why=v['why'], backup=list(v['backup'])) for k, v in tr_videos.SOURCES.items()}
     uni['video_map'] = {course: {str(u): [[t, url] for t, url in tr_videos.videos_for(course, u, 6)] for u in range(1, 16)} for course in ("MATH1001", "PHYS1001", "PHYS1002", "CS1011", "ENEN1001")}
     uni['program_end'] = C.CAL[-1]['end'].isoformat()
+    # CS 1001 konuları gerçek ilerlemeye göre uni_sync'te tutulur (tek kaynak); studyhub ders kartı bunu gösterir
+    uni['syllabus']['CS1001'] = {str(k): v for k, v in uni_sync.CS1001.items()}
     uni['plan_start'] = C.PLAN_START.isoformat()
     # plan_version değişince studyhub seed'i planı baştan kurar (kullanıcı verisi olan bloklar hariç) ve lab haftalarını sıfırlar
     uni['plan_version'] = "2026-10-08-lab"

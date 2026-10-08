@@ -4,8 +4,11 @@
 import calendar_plan as C
 import tr_videos as V
 
-CS1001 = {3: "Data types, variables, casting", 4: "Operators & conditionals (decision making)", 5: "Loops", 6: "Loops & functions (advanced control)",
-          7: "Functions deep dive", 8: "Strings + QUIZ 1 (Strings'e kadar)", 9: "Strings & lists + MIDTERM (Lists'e kadar, %30)", 10: "Lists",
+# CS 1001 gerçek ilerleme (Kaan, 8 Ekim 2026: "chapter 4'ü işliyor, while'dan"): ders LMS syllabus'ından bir hafta önde.
+# W1–W4 derste işlenene göre düzeltildi; W5–W7 bu hıza göre tahmini; W8'den sonrası (quiz/vize tarihleri sabit) syllabus'taki gibi.
+CS1001 = {1: "Introduction to computers and programming", 2: "Data types, variables, input/output, casting", 3: "Operators & conditionals (decision making)",
+          4: "Chapter 4: Loops (while, for, range)", 5: "Loops (devam) + functions'a giriş (tahmini)", 6: "Functions (tahmini)",
+          7: "Functions deep dive (tahmini)", 8: "Strings + QUIZ 1 (Strings'e kadar)", 9: "Strings & lists + MIDTERM (Lists'e kadar, %30)", 10: "Lists",
           11: "Tuples", 12: "Sets", 13: "Dictionaries + QUIZ 2 (Dictionaries'e kadar)", 14: "File I/O (persistence)", 15: "Dönem sonu / final hazırlığı"}
 MATH = {2: "Limits, continuity", 3: "Tangents and derivative, differentiation rules", 4: "Applications of differentiation: max/min, mean value theorem", 5: "Curve sketching, L'Hospital, optimization",
         6: "Area/distance, definite integrals, Fundamental Theorem of Calculus", 7: "Area between curves, volume", 8: "Area between curves, volume (devam)",
@@ -27,7 +30,7 @@ CS1011 = {2: "Introduction; what is computing", 3: "Computing & computation: dig
           13: "Computing and ethics", 14: "Dönem sonu", 15: "Final hazırlığı"}
 
 # CS 1001 konusu hangi bootcamp haftasında işleniyor (senkron cümlesi için)
-CS_BW = {3: 1, 4: 1, 5: 2, 6: 4, 7: 4, 8: 5, 9: 6, 10: 6, 11: 5, 12: 7, 13: 7, 14: 7, 15: 8}
+CS_BW = {2: 1, 3: 1, 4: 2, 5: 2, 6: 4, 7: 4, 8: 5, 9: 6, 10: 6, 11: 5, 12: 7, 13: 7, 14: 7, 15: 8}
 COURSE_NAME = {"MATH1001": "Matematik I", "PHYS1001": "Fizik I", "PHYS1002": "Fizik II", "CS1001": "CS 1001", "CS1011": "CS 1011 (Etik)", "ENEN1001": "İngilizce"}
 SYL = {"MATH1001": MATH, "PHYS1001": PHYS1, "PHYS1002": PHYS2, "CS1001": CS1001, "CS1011": CS1011, "ENEN1001": ENEN}
 
