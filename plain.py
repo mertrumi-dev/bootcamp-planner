@@ -95,11 +95,11 @@ HOWTO = """
 """
 
 CATCHUP = {
-1: """<strong>Önce telafi, sonra günlük düzen.</strong> 14 Eylül'den bu yana işlenen her teorik ders sırayla ayrı bir "Telafi" görevi (lablar hariç; kontrollerle 65 görev). Telafi sürerken işlenen yeni dersler de kuyruğa eklenir, kuyruk bugüne yetişince biter. Bu süre boyunca "Bugünün tekrarı / Yarına hazırlık" blokları yok: okul çalışma zamanının tamamı telafiye gider. Bootcamp aynen devam eder.
+1: """<strong>Önce telafi, sonra günlük düzen.</strong> 14 Eylül'den bu yana işlenen her teorik ders sırayla ayrı bir "Telafi" görevi (lablar hariç; kontrollerle 72 görev). Telafi sürerken işlenen yeni dersler de kuyruğa eklenir, kuyruk bugüne yetişince biter. Bu süre boyunca "Bugünün tekrarı / Yarına hazırlık" blokları yok: okul çalışma zamanının tamamı telafiye gider. Bootcamp aynen devam eder.
 <ul>
-<li><strong>Tempo (çok yoğun):</strong> günün bütün boş saatleri; ders ve bootcamp dışında 60 dk telafi + 15 dk mola, öğle ve akşam yemeğine 45 dk. Hafta içi 3–6, hafta sonu 5 telafi.</li>
-<li><strong>20–21 Ekim:</strong> her derse kapalı kitap kontrolü (W1–W6). <strong>21 Ekim Çarşamba</strong> telafi kapanır; 22 Ekim'den itibaren vize kampının günlük düzeni.</li>
+<li><strong>Tempo (çok yoğun):</strong> günün bütün boş saatleri; ders ve bootcamp dışında 60 dk telafi + 15 dk mola, öğle ve akşam yemeğine 45 dk. Hafta içi 3–7, hafta sonu 2–8 telafi; ilk hafta sonu bootcamp Hafta 1 de var.</li>
+<li><strong>24 Ekim Cumartesi:</strong> her derse kapalı kitap kontrolü (W1–W6) ve telafi kapanır; 25 Ekim'den itibaren vize kampının günlük düzeni.</li>
 <li>Saatler öneridir: işin çıkarsa görevin saatini Bugün ekranından değiştir. Bir günü yetiştiremezsen kalan telafiler ertesi günün başında görünür; telafi bitmeden günlük tekrar/hazırlık açılmaz.</li>
 </ul>""",
-2: """<strong>Telafi devam ediyor:</strong> 12–18 Ekim günün boş saatlerinde telafi (hafta içi 3–6, hafta sonu 5). 19 Ekim'de vize kampı başlar; telafi 21 Ekim Çarşamba kapanır, 20–21 Ekim kapalı kitap kontrolleri. Doğru çıkmayan konu hata defterine ve kamp görevlerine girer.""",
+2: """<strong>Telafi devam ediyor:</strong> 12–18 Ekim günün boş saatlerinde telafi (hafta içi 3–6, hafta sonu 5). 19 Ekim'de vize kampı başlar; telafi 24 Ekim Cumartesi kapalı kitap kontrolleriyle kapanır. Doğru çıkmayan konu hata defterine ve kamp görevlerine girer.""",
 }

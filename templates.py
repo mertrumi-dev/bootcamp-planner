@@ -51,6 +51,10 @@ DAY = {
                    US("19:00–20:00", 60, "fri_rev"), US("20:15–21:15", 60, "fri_prep")],
     "fall_sat_A": [BC("09:30–11:30", 120), BC("11:45–13:45", 120), US("17:00–18:30", 90, "sat"), FREE],
     "fall_sat_B": [BC("09:30–11:30", 120), BC("11:45–13:45", 120), BC("14:30–16:30", 120), US("17:00–18:30", 90, "sat"), FREE],
+    # Planın ilk hafta sonu (10 Ekim Cumartesi başlar): Hafta 1 iki güne sığar; Pazar sabahı da içerik bloğu var, review/check öğleden sonra.
+    "start_sat":  [BC("09:30–11:30", 120), BC("11:45–13:45", 120), BC("14:30–16:30", 120), US("17:00–18:30", 90, "sat"), FREE],
+    "start_sun":  [BC("09:30–11:30", 120), BC("11:45–13:45", 120), BC("14:30–16:00", 90, role="review"), BC("16:15–17:15", 60, role="check"),
+                   US("17:30–19:00", 90, "sun"), {"kind": "wr", "time": "17:30–18:15"}],
     "fall_sun":   [BC("10:00–11:30", 90, role="review"), BC("11:45–12:45", 60, role="check"),
                    US("14:00–15:30", 90, "sun"), WR],
     # Sınav haftası (Exam Mode): bootcamp bakım düzeyi, üniversite öncelikli
@@ -100,9 +104,9 @@ DAYNAMES = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"
 WEEK_TEMPLATES = {
     "FALL_A":  ["fall_mon_A", "fall_tue", "fall_wed", "fall_thu", "fall_fri", "fall_sat_A", "fall_sun"],
     "FALL_B":  ["fall_mon_B", "fall_tue", "fall_wed", "fall_thu", "fall_fri", "fall_sat_B", "fall_sun"],
-    # Planın ilk haftası (8 Ekim Perşembe başlar): Pazartesi–Çarşamba plan dışı (None)
-    "FALL_A_START": [None, None, None, "fall_thu", "fall_fri", "fall_sat_A", "fall_sun"],
-    "FALL_B_START": [None, None, None, "fall_thu", "fall_fri", "fall_sat_B", "fall_sun"],
+    # Planın ilk haftası (10 Ekim Cumartesi başlar): Pazartesi–Cuma plan dışı (None), Hafta 1 hafta sonuna sığar
+    "FALL_A_START": [None, None, None, None, None, "start_sat", "start_sun"],
+    "FALL_B_START": [None, None, None, None, None, "start_sat", "start_sun"],
     "VIZE_LITE_HOL": ["fall_mon_A", "fall_tue", "fall_wed", "holiday", "fall_fri", "exam_day", "exam_sun"],
     "EXAM":    ["exam_day"] * 6 + ["exam_sun"],
     "EXAM_SAT_FREE": ["exam_day"] * 5 + ["break_sat", "break_sun"],

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Takvim: 8 Ekim 2026 Perşembe'den itibaren (Kaan, 8 Ekim 2026: "8 ekim günü başlangıç yap") her takvim haftası ya bir İÇERİK haftası (40 bootcamp haftasından biri)
+"""Takvim: 10 Ekim 2026 Cumartesi'den itibaren (Kaan, 9 Ekim 2026: "başlangıç gününü 10 ekim cumartesi yap") her takvim haftası ya bir İÇERİK haftası (40 bootcamp haftasından biri)
 ya da bir KAMP haftasıdır (vize/final öncesi 2 hafta + sınav haftaları: bootcamp durur, yalnızca üniversite).
 
 Kural (Kaan, 29 Eylül 2026): "vize ve finallerin 2 hafta öncesini tamamen bootcamp durdurup derslere ayır;
@@ -9,10 +9,11 @@ bahar 22 Şubat · bahar vize 10–18 Nisan · dersler 4 Haziran'da biter · bah
 import datetime as _dt
 
 START = _dt.date(2026, 9, 28)          # takvim haftası 1 (Pazartesi); kamp numaraları buna göre sabit
-# Plan 8 Ekim Perşembe başlar (Kaan, 8 Ekim 2026: "8 ekim günü başlangıç yap ... bootcampi de en başa al"; önceki denemeler 6 ve 7 Ekim).
-# Takvim haftası 2'nin Pazartesi–Çarşamba'sı (5–7 Ekim) plan dışı: o haftanın şablonu "_START" sürümüdür (Pzt–Çar boş), bootcamp görevleri kalan günlere sığar.
-PLAN_START = _dt.date(2026, 10, 8)
-# Dönem başından itibaren her teorik ders saati sırayla bir Telafi görevi; kuyruk bugüne yetişene kadar (21 Ekim) günlük tekrar/hazırlık yok (uni_sync.catchup_days).
+# Plan 10 Ekim Cumartesi başlar (Kaan, 9 Ekim 2026: "başlangıç gününü 10 ekim cumartesi yap ondan önceki tüm dersleri telafiye al";
+# önceki denemeler 6, 7 ve 8 Ekim). Takvim haftası 2'nin Pazartesi–Cuma'sı (5–9 Ekim) plan dışı: o haftanın şablonu "_START"
+# sürümüdür (yalnızca Cumartesi–Pazar; templates start_sat/start_sun), Hafta 1'in görevleri bu iki güne sığar.
+PLAN_START = _dt.date(2026, 10, 10)
+# Dönem başından itibaren her teorik ders saati sırayla bir Telafi görevi; kuyruk bugüne yetişene kadar (24 Ekim) günlük tekrar/hazırlık yok (uni_sync.catchup_days).
 # Lab haftaları (Kaan, 8 Ekim 2026): iki lab ayrı sırayla, iki haftada bir.
 #   Fizik I Lab (Pzt, PHYL 1001): 5 Ekim yapıldı → çift numaralı takvim haftaları (5, 19 Ekim, 2 Kasım ...)  → lab_default
 #   Fizik II Lab (Per, PHYL 1002): 1 Ekim yapıldı → tek numaralı takvim haftaları (1, 15, 29 Ekim ...)      → lab2_default
