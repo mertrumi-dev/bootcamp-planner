@@ -117,6 +117,9 @@ def unistudy_fall(n, u):
 CLASS_WEEK = {0: ["CS1011", "CS1001"], 1: ["PHYS1002"], 2: ["PHYS1002"], 3: ["MATH1001", "PHYS1001", "ENEN1001", "CS1001"],
               4: ["MATH1001", "PHYS1001", "CS1001"]}
 SEMESTER_START = __import__("datetime").date(2026, 9, 14)   # üni W1 Pazartesi
+# Plan başlamadan önce telafisi yapılmış dersler: bunların PLAN_START'tan önceki saatleri kuyruğa girmez (kapalı kitap kontrolü kalır).
+# Kaan, 14 Ekim 2026: "sadece cs1011 telafi yapıldı" (Hafta 4 sayı sistemleri anlatımı birlikte çalışıldı; 12 Ekim dersi de aynı konu).
+DONE_BEFORE_START = {"CS1011"}
 CU_FIRST = {"MATH1001": "BUders videosunu izle (1.25x), LMS'teki o haftanın dosyasını oku; çözümlü örnekleri kapatıp kendin çöz, sonra 4 problem",
             "PHYS1001": "Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 4 problem",
             "PHYS1002": "Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 3 problem",
@@ -167,7 +170,7 @@ def chase_schedule():
     import datetime as _d
     queue = []; d = SEMESTER_START
     while d < C.PLAN_START:
-        queue += _sessions_on(d); d += _d.timedelta(days=1)
+        queue += [x for x in _sessions_on(d) if x[1] not in DONE_BEFORE_START]; d += _d.timedelta(days=1)
     days = []; d = C.PLAN_START; seen = []; checks = False
     while True:
         queue += _sessions_on(d)

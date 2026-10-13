@@ -111,7 +111,7 @@ if __name__ == "__main__":
     uni['syllabus']['CS1001'] = {str(k): v for k, v in uni_sync.CS1001.items()}
     uni['plan_start'] = C.PLAN_START.isoformat()
     # plan_version değişince studyhub seed'i planı baştan kurar (kullanıcı verisi olan bloklar hariç) ve lab haftalarını sıfırlar
-    uni['plan_version'] = "2026-10-10-cumartesi"
+    uni['plan_version'] = "2026-10-14-carsamba"
     uni['lab_start'] = next(x['start'] for x in C.CAL if x['lab_default']).isoformat()
     json.dump(uni, open(os.path.join(STUDYHUB_DATA, 'university.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     os.makedirs(MAC_OUT, exist_ok=True)

@@ -369,7 +369,7 @@ front = f'''
 <li><strong>Matematik I:</strong> derse fiziksel katılım zorunlu olmasa da Perşembe 09:00–11:00 bloğu Matematik I'e ayrılmıştır (derse katıl veya aynı saatte lecture konusu + 10 problem). Çarşamba 15:30 bloğu ek problem. Limit/türev/integral, bootcamp'te bisection, tümevarım ve Big-O ile doğrudan bağlanır; bu bağlar haftalarda belirtilmiştir.</li>
 <li><strong>CS 1001 Programlamaya Giriş I:</strong> Pazartesi 14:30 bloğu ders hazırlığıdır. Okulda işlenen konu bootcamp'te zaten geçildiyse okul ödevleri "practice" sayılır ve bootcamp giriş videosu atlanır; okul bootcamp'in ilerisindeyse (ör. C'yi erken işliyorsa) bootcamp sırası bozulmaz, okul konusu Pazartesi bloğunda çalışılır.</li>
 <li><strong>İngilizce I ve Etik:</strong> Etik ödevleri Çarşamba/Pazar üniversite bloğuna alınır; İngilizce için MDN/ders notlarını İngilizce okumak, dönem ödevleriyle birleştirilir. Bu iki ders GPA'da kolay kaybedilen puanlardır: devamsızlık ve teslim tarihi takibi Pazar review'ünde kontrol edilir.</li>
-<li><strong>Kamp</strong> (Bölüm 6) vize/final dönemlerinde üniversiteyi tek önceliğe çıkarır; bootcamp durur, takvim kayar (program 10 Ekim 2027'de biter).</li>
+<li><strong>Kamp</strong> (Bölüm 6) vize/final dönemlerinde üniversiteyi tek önceliğe çıkarır; bootcamp durur, takvim kayar (program {END.day} {TRM[END.month-1]} {END.year}'de biter).</li>
 </ul>
 </section>
 
@@ -381,7 +381,7 @@ front = f'''
 
 <section class="front" id="exam">
 <h2>6. Kamp sistemi (vize/final)</h2>
-<p><strong>Kural:</strong> her vize ve final döneminden 2 hafta önce bootcamp tamamen durur; sınav dönemi bitene kadar yalnızca üniversite çalışılır. Bootcamp'in 40 içerik haftası kısalmaz, kesilmez, "bakım düzeyine" inmez — ertelenir. Bu yüzden program 40 hafta değil 54 takvim haftası sürer ve 10 Ekim 2027'de biter (son 4 hafta capstone, 2. sınıf güz dönemine denk gelir; istenirse yaz aylarında haftalık yük ~27 saate çıkarılarak 12 Eylül'de bitirilebilir).</p>
+<p><strong>Kural:</strong> her vize ve final döneminden 2 hafta önce bootcamp tamamen durur; sınav dönemi bitene kadar yalnızca üniversite çalışılır. Bootcamp'in 40 içerik haftası kısalmaz, kesilmez, "bakım düzeyine" inmez — ertelenir. Bu yüzden program 40 hafta değil {len(C.CAL)} takvim haftası sürer ve {END.day} {TRM[END.month-1]} {END.year}'de biter (son 4 hafta capstone, 2. sınıf güz dönemine denk gelir; istenirse yaz aylarında haftalık yük ~27 saate çıkarılarak 12 Eylül'de bitirilebilir).</p>
 <div class="tblwrap"><table class="tbl"><tr><th>Kamp</th><th>Tarih</th><th>Yöntem</th><th>Durum</th></tr>{CAMP_ROWS}</table></div>
 <ul>
 <li><strong>Kamp haftasında gün:</strong> dersler aynen; ders dışı her blok (günde 3, ders yoksa 4 × 90 dk) bir üniversite dersine ayrılır. Rotasyon ağırlığı: Matematik I (vize %50 / final %50) → Fizik I (%40/%60) → CS 1011 (%35/%50) → İngilizce (%40/%40) → CS 1001 (%30/%45) → Fizik II. OBS sınav programı çıkınca sınavı en yakın ders öne alınır.</li>
