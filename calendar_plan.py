@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Takvim: 14 Ekim 2026 Çarşamba'dan itibaren (Kaan, 14 Ekim 2026: "bugün 14 ekim çarşamba ... bu tarihte başlayalım") her takvim haftası ya bir İÇERİK haftası (40 bootcamp haftasından biri)
+"""Takvim: 15 Ekim 2026 Perşembe'den itibaren (Kaan, 15 Ekim 2026: "15 ekim ilk gün yapalım") her takvim haftası ya bir İÇERİK haftası (40 bootcamp haftasından biri)
 ya da bir KAMP haftasıdır (vize/final öncesi 2 hafta + sınav haftaları: bootcamp durur, yalnızca üniversite).
 
 Kural (Kaan, 29 Eylül 2026): "vize ve finallerin 2 hafta öncesini tamamen bootcamp durdurup derslere ayır;
@@ -9,10 +9,10 @@ bahar 22 Şubat · bahar vize 10–18 Nisan · dersler 4 Haziran'da biter · bah
 import datetime as _dt
 
 START = _dt.date(2026, 9, 28)          # takvim haftası 1 (Pazartesi); kamp numaraları buna göre sabit
-# Plan 14 Ekim Çarşamba başlar (Kaan, 14 Ekim 2026: "bugün 14 ekim çarşamba ve sadece cs1011 telafi yapıldı onun harici hiçbir şey
-# yapılmadı ... bu tarihte başlayalım"; önceki denemeler 6, 7, 8 ve 10 Ekim). Takvim haftası 3'ün Pazartesi–Salı'sı (12–13 Ekim) plan
-# dışı: o haftanın şablonu "_START" sürümüdür (Çarşamba–Pazar), Hafta 1'in görevleri bu beş güne sığar.
-PLAN_START = _dt.date(2026, 10, 14)
+# Plan 15 Ekim Perşembe başlar (Kaan, 15 Ekim 2026: "15 ekim ilk gün yapalım"; önceki denemeler 6, 7, 8, 10 ve 14 Ekim; 14 Ekim'de
+# yalnızca CS 1011 telafisinin yapıldığını söyledi). Takvim haftası 3'ün Pazartesi–Çarşamba'sı (12–14 Ekim) plan dışı: o haftanın
+# şablonu "_START" sürümüdür (Perşembe–Pazar), Hafta 1'in görevleri bu dört güne sığar.
+PLAN_START = _dt.date(2026, 10, 15)
 # Dönem başından itibaren her teorik ders saati sırayla bir Telafi görevi; kuyruk bugüne yetişene kadar günlük tekrar/hazırlık yok (uni_sync.catchup_days).
 # Lab haftaları (Kaan, 8 Ekim 2026): iki lab ayrı sırayla, iki haftada bir.
 #   Fizik I Lab (Pzt, PHYL 1001): 5 Ekim yapıldı → çift numaralı takvim haftaları (5, 19 Ekim, 2 Kasım ...)  → lab_default

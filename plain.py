@@ -95,10 +95,10 @@ HOWTO = """
 """
 
 CATCHUP = {
-1: """<strong>Önce telafi, sonra günlük düzen.</strong> 14 Eylül'den bu yana işlenen her teorik ders sırayla ayrı bir "Telafi" görevi (lablar hariç; CS 1011 telafisi plan başlamadan yapıldı; kontrollerle 70 görev). Telafi sürerken işlenen yeni dersler de kuyruğa eklenir, kuyruk bugüne yetişince biter. Bu süre boyunca "Bugünün tekrarı / Yarına hazırlık" blokları yok: okul çalışma zamanının tamamı telafiye gider. Bootcamp Hafta 1 bu hafta Çarşamba–Pazar arasında.
+1: """<strong>Önce telafi, sonra günlük düzen.</strong> 14 Eylül'den bu yana işlenen her teorik ders sırayla ayrı bir "Telafi" görevi (lablar hariç; CS 1011 telafisi plan başlamadan yapıldı; kontrollerle 70 görev). Telafi sürerken işlenen yeni dersler de kuyruğa eklenir, kuyruk bugüne yetişince biter. Bu süre boyunca "Bugünün tekrarı / Yarına hazırlık" blokları yok: okul çalışma zamanının tamamı telafiye gider. Bootcamp Hafta 1 bu hafta Perşembe–Pazar arasında.
 <ul>
 <li><strong>Tempo (çok yoğun):</strong> günün bütün boş saatleri; ders ve bootcamp dışında 60 dk telafi + 15 dk mola, öğle ve akşam yemeğine 45 dk. Hafta içi 3–7, hafta sonu 5–8 telafi.</li>
-<li><strong>19 Ekim'de vize kampı başlar</strong>, telafi kamp içinde sürer. <strong>25–26 Ekim:</strong> her derse kapalı kitap kontrolü (W1–W6); 27 Ekim'de kuyruk bugüne yetişir ve telafi kapanır, ardından vize kampının günlük düzeni.</li>
+<li><strong>19 Ekim'de vize kampı başlar</strong>, telafi kamp içinde sürer. <strong>26–27 Ekim:</strong> her derse kapalı kitap kontrolü (W1–W7); 27 Ekim'de kuyruk bugüne yetişir ve telafi kapanır, ardından vize kampının günlük düzeni.</li>
 <li>Saatler öneridir: işin çıkarsa görevin saatini Bugün ekranından değiştir. Bir günü yetiştiremezsen kalan telafiler ertesi günün başında görünür; telafi bitmeden günlük tekrar/hazırlık açılmaz.</li>
 </ul>""",
 }
