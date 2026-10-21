@@ -9,11 +9,15 @@ bahar 22 Şubat · bahar vize 10–18 Nisan · dersler 4 Haziran'da biter · bah
 import datetime as _dt
 
 START = _dt.date(2026, 9, 28)          # takvim haftası 1 (Pazartesi); kamp numaraları buna göre sabit
-# Plan 15 Ekim Perşembe başlar (Kaan, 15 Ekim 2026: "15 ekim ilk gün yapalım"; önceki denemeler 6, 7, 8, 10 ve 14 Ekim; 14 Ekim'de
+# 21 Ekim 2026 (Kaan): "hiçbir telafi yapmadım, sistemi tamamen sıfırla; 21 Ekim Çarşamba 18.30 vize kampı başlıyor, CS 1011 dahil
+# derslerden hiçbir şey bilmeyen bir öğrenciyi 2 haftalık vize kampına sokuyoruz; ders ders ilerle, bir ders bitmeden diğerine geçme".
+# Plan artık vize kampıyla başlar (takvim haftası 4'ün Çarşamba akşamı); telafi kuyruğu kalktı, yerine uni_sync.camp_queue geldi.
+# Eski not: Plan 15 Ekim Perşembe başlar (Kaan, 15 Ekim 2026: "15 ekim ilk gün yapalım"; önceki denemeler 6, 7, 8, 10 ve 14 Ekim; 14 Ekim'de
 # yalnızca CS 1011 telafisinin yapıldığını söyledi). Takvim haftası 3'ün Pazartesi–Çarşamba'sı (12–14 Ekim) plan dışı: o haftanın
 # şablonu "_START" sürümüdür (Perşembe–Pazar), Hafta 1'in görevleri bu dört güne sığar.
-PLAN_START = _dt.date(2026, 10, 15)
-# Dönem başından itibaren her teorik ders saati sırayla bir Telafi görevi; kuyruk bugüne yetişene kadar günlük tekrar/hazırlık yok (uni_sync.catchup_days).
+PLAN_START = _dt.date(2026, 10, 21)
+PLAN_START_MIN = 18 * 60 + 30          # ilk gün 18:30'da başlar (Kaan, 21 Ekim 2026: "21 ekim çarşamba 18.30 vize kampı başlangıcı")
+# Telafi kuyruğu 21 Ekim 2026'da kaldırıldı; plan güz vize kampıyla başlar (uni_sync.camp_queue_days: ders ders, sıfırdan).
 # Lab haftaları (Kaan, 8 Ekim 2026): iki lab ayrı sırayla, iki haftada bir.
 #   Fizik I Lab (Pzt, PHYL 1001): 5 Ekim yapıldı → çift numaralı takvim haftaları (5, 19 Ekim, 2 Kasım ...)  → lab_default
 #   Fizik II Lab (Per, PHYL 1002): 1 Ekim yapıldı → tek numaralı takvim haftaları (1, 15, 29 Ekim ...)      → lab2_default
@@ -101,6 +105,7 @@ def content_template(c, n):
 def camp_template(c):
     exam, sem, idx, total, classes, examweek = CAMPS[c]
     hol = holidays_in(c)
+    if week_dates(c)[0] < PLAN_START: return "CAMP_CLASS_START"    # plan haftanın ortasında başlar
     if examweek: return "CAMP_EXAM"
     if not classes: return "CAMP_NOCLASS_HOL_FRI" if 4 in hol else "CAMP_NOCLASS"
     if 3 in hol: return "CAMP_CLASS_HOL_THU"

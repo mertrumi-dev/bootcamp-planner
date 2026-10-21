@@ -19,7 +19,8 @@ def us_val(v):
 # değiştirebileyim"). Her blokta önerilen başlangıç "clock" (şablon saati; telafi için day_clock.free_slots), "time" ise gün içi
 # sıra numarası ("01", "02", ...; seed anahtarı). Metinlerdeki "(90 dk)" gibi süreler silinir; süre "minutes" alanında.
 _DUR = re.compile(r"\s*\(\d+\s*dk\)")
-CU_DAYS = uni_sync.catchup_days()
+CU_DAYS = uni_sync.camp_queue_days()        # vize kampı: ders ders sıralı görevler (eskiden telafi kuyruğu)
+FIRST_BC = C.BY_N[1]['start']                    # bootcamp Hafta 1 başlamadan kamp "koruma" bloğu anlamsız: üretilmez
 
 def _nodur(t):
     return _DUR.sub("", t or "")
@@ -32,13 +33,15 @@ def blocks_for(cal, tasks, us_txt, key_prefix):
         day0 = len(out); cu_day = d in CU_DAYS; cu_lab = None
         for b in DAY[pat]:
             k = b['kind']
+            if k == 'bc' and b['role'] == 'maint' and d < FIRST_BC:
+                ti += 1; continue
             if k == 'bc':
                 txt = tasks[ti]; ti += 1
                 steps, links = enrich(txt)
                 hows = [h for h in how_for(txt) if h not in seen_how]; seen_how.update(hows)
                 out.append(dict(date=d.isoformat(), day=di, time=b['time'], kind="bootcamp", minutes=b['min'], role=b['role'], text=txt, steps=steps, links=[list(l) for l in links], how=hows, lab_note=b.get('lab')))
             elif k == 'us' and cu_day:
-                cu_lab = cu_lab or b.get('lab')        # telafi günü: tekrar/hazırlık yok; lab notu ilk telafi görevine taşınır
+                cu_lab = cu_lab or b.get('lab')        # kamp kuyruğu günü: şablonun okul blokları yok; lab notu ilk göreve taşınır
             elif k == 'us':
                 v = us_txt.get(f"{di}.{b['key']}", us_txt.get(b['key'], ''))
                 text, steps, links = us_val(v)
@@ -49,9 +52,9 @@ def blocks_for(cal, tasks, us_txt, key_prefix):
                 nm = cal['holidays'].get(di, 'Resmi tatil')
                 out.append(dict(date=d.isoformat(), day=di, time="Tatil", kind="holiday", minutes=0, role="", text=f"{nm} — üniversite yok; hafif gün.", steps=[f"{nm} — üniversite yok; hafif gün."], links=[], how=[], lab_note=None))
         slots = day_clock.free_slots(d) if cu_day else []
-        for j, cu in enumerate(CU_DAYS.get(d, [])):   # telafi: kuyruktaki her ders ayrı görev, günün boş saatlerine
+        for j, cu in enumerate(CU_DAYS.get(d, [])):   # kamp kuyruğu: her görev 60 dk, günün boş saatlerine
             text, steps, links = us_val(cu)
-            out.append(dict(date=d.isoformat(), day=di, time=day_clock.hhmm(slots[j]), kind="uni_study", minutes=60, role="catchup", text=text, steps=steps, links=links, how=[], lab_note=cu_lab if j == 0 else None))
+            out.append(dict(date=d.isoformat(), day=di, time=day_clock.hhmm(slots[j]), kind="uni_study", minutes=60, role="camp", text=text, steps=steps, links=links, how=[], lab_note=cu_lab if j == 0 else None))
         # Saat düzeni (Kaan, 8 Ekim akşamı): her görevin önerilen başlangıç saati "clock" (studyhub'da değiştirilebilir).
         # "time" gün içi sıra numarasıdır (seed'in blok anahtarı); görevler saate göre sıralanır.
         day_blocks = out[day0:]
@@ -76,12 +79,12 @@ def studyhub_weeks():
                             practice=w['practice'], counts=w['counts'], assignment=w['assignment'], project=w['project'], uni=w['uni'], gate=w['gate'], lab_default=x['lab_default'], lab2_default=x['lab2_default'],
                             catchup=B.CATCHUP.get(w['n']), blocks=blocks_for(x, w['tasks'], us_txt, f"w{w['n']}")))
         else:
-            cp = x['camp']; ph = uni_sync.PHASE[cp['idx']]
+            cp = x['camp']; ph = uni_sync.camp_phase(x)
             tasks = uni_sync.camp_tasks(x); us_txt = uni_sync.camp_unistudy(x)
             out.append(dict(n=100 + x['c'], kind="camp", title=f"KAMP — {'Güz' if cp['sem']=='fall' else 'Bahar'} {'vize' if cp['exam']=='vize' else 'final'} {'haftası' if cp['examweek'] else 'öncesi ' + str(cp['idx']) + '. hafta'}: {ph[0]}",
                             dates=x['dates'], start=x['start'].isoformat(), template=x['template'], month=0, semester=x['semester'], badge=C.badge_for(x), plain=uni_sync.camp_note(x),
                             goal=f"{ph[0]}: {ph[1]}.", why="3.70 hedefi: sınavdan 2 hafta önce bootcamp durur; içerik haftaları ertelenir, kaybolmaz.", topics=[], resources=[[v['name'], f"https://www.youtube.com/playlist?list={v['pl']}", v['why']] for v in tr_videos.SOURCES.values()],
-                            practice=[], counts={"exercises": 0, "problems": 0, "assignments": 0, "projects": 0}, assignment="Yok (kamp)", project="Yok (kamp)", uni=uni_sync.camp_note(x), gate=["Her günün 3–4 üniversite bloğu yapıldı", "Hata defteri güncel", "Sınav programına göre sıra güncellendi"],
+                            practice=[], counts={"exercises": 0, "problems": 0, "assignments": 0, "projects": 0}, assignment="Yok (kamp)", project="Yok (kamp)", uni=uni_sync.camp_note(x), gate=uni_sync.camp_gate(x),
                             lab_default=x['lab_default'], lab2_default=x['lab2_default'], catchup=None, blocks=blocks_for(x, tasks, us_txt, f"k{x['c']}")))
     return out
 
@@ -111,7 +114,8 @@ if __name__ == "__main__":
     uni['syllabus']['CS1001'] = {str(k): v for k, v in uni_sync.CS1001.items()}
     uni['plan_start'] = C.PLAN_START.isoformat()
     # plan_version değişince studyhub seed'i planı baştan kurar (kullanıcı verisi olan bloklar hariç) ve lab haftalarını sıfırlar
-    uni['plan_version'] = "2026-10-15-persembe"
+    uni['plan_version'] = "2026-10-21-vize-kampi"
+    uni['vize_order'] = uni_sync.vize_order()       # studyhub: kamp görevinin dersi ve sırası
     uni['lab_start'] = next(x['start'] for x in C.CAL if x['lab_default']).isoformat()
     json.dump(uni, open(os.path.join(STUDYHUB_DATA, 'university.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     os.makedirs(MAC_OUT, exist_ok=True)

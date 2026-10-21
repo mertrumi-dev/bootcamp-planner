@@ -95,6 +95,8 @@ def us_text(v):
         return E(v['text']) + lk
     return E(v or '')
 
+CQ = uni_sync.camp_queue_days()       # vize kampı: ders ders sıralı görevler (export.py ile aynı)
+
 def render_day(sec_id, cal, di, pattern, slot_iter, us_txt, key_prefix, generic):
     name = DAYNAMES[di]
     date = cal['start'] + datetime.timedelta(days=di)
@@ -115,6 +117,7 @@ def render_day(sec_id, cal, di, pattern, slot_iter, us_txt, key_prefix, generic)
         if k == 'bc':
             idx, txt = next(slot_iter)
             role = b['role']
+            if role == 'maint' and date < C.BY_N[1]['start']: continue     # bootcamp başlamadan koruma bloğu yok
             cls = 'blk blk-bc' + (' blk-review' if role in ('review', 'check') else '') + (' blk-maint' if role == 'maint' else '')
             note = ''
             if b.get('lab'):
@@ -126,6 +129,8 @@ def render_day(sec_id, cal, di, pattern, slot_iter, us_txt, key_prefix, generic)
         elif k == 'uni':
             nm = SPRING_UNI_NAME if generic else b['name']
             out.append(f'<div class="blk blk-uni"><span class="t">{b["time"]}</span><span class="txt">{E(nm)}</span></div>')
+        elif k == 'us' and date in CQ:
+            continue
         elif k == 'us':
             v = us_txt.get(f"{di}.{b['key']}", us_txt.get(b['key'], ''))
             note = f'<div class="labnote lab-only">↳ Lab haftası: {E(b["lab"])}</div>' if b.get('lab') else ''
@@ -136,6 +141,12 @@ def render_day(sec_id, cal, di, pattern, slot_iter, us_txt, key_prefix, generic)
             out.append('<div class="blk blk-free"><span class="t">Akşam</span><span class="txt">Serbest — çalışma yok</span></div>')
         elif k == 'holiday':
             out.append(f'<div class="blk blk-hol"><span class="t">Tatil</span><span class="txt">{E(hol_name)} — üniversite yok; hafif gün, kalan dinlenme</span></div>')
+    import day_clock
+    for j, (t, v) in enumerate(zip(day_clock.free_slots(date), CQ.get(date, []))):
+        out.append(f'<div class="blk blk-us"><span class="t">{day_clock.hhmm(t)}<em>60 dk</em></span><span class="txt">{us_text(v)}</span></div>')
+    if date in CQ:                                           # saate göre sırala (saatsiz bloklar: tatil/akşam en sona)
+        _t = lambda h: (__import__('re').search(r'class="t">(\d\d:\d\d)', h) or [None, '99'])[1]
+        out.sort(key=_t)
     checks = ''.join(f'<label class="chk mini"><input type="checkbox" data-key="{key_prefix}d{di}c{i}"><span class="box"></span>{c}</label>' for i, c in enumerate(["Ders/okuma tamamlandı", "Egzersizler tamamlandı", "Takıldığım sorular işaretlendi", "Kısa tekrar (5 dk) yapıldı"]))
     return f'<div class="day"><div class="day-h"><span class="day-name">{name}</span><span class="day-date">{dstr}</span></div>{"".join(out)}<div class="daychecks">{checks}</div></div>'
 
@@ -154,7 +165,7 @@ def render_camp(cal):
     generic = cal['semester'] == 'spring'
     day_html = ''.join(render_day(key, cal, i, d, slot_iter, us_txt, key, generic) for i, d in enumerate(days))
     usm = us_minutes(cal['template'])
-    phase = uni_sync.PHASE[cp['idx']]
+    phase = uni_sync.camp_phase(cal)
     return f'''<section class="week camp" id="camp-{c}" data-week="{key}" data-start="{cal['start'].isoformat()}">
   <header class="wk-h">
     <div class="wk-kicker">{E(cp['label'])} · bootcamp durdu</div>
