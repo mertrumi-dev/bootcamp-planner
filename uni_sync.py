@@ -107,131 +107,105 @@ def unistudy_fall(n, u):
         "sun": sun,
     }
 
-# Telafi (Kaan, 8 Ekim 2026: "8 ekimden önceki tüm dersleri tek tek telafiye al"; aynı gün akşam: "önce telafileri yapalım,
-# telafi bitince günden devam edeceğiz"). Dönem başından (14 Eylül) itibaren yapılan HER teorik ders saati sırayla bir "Telafi"
-# görevi olur (lablar hariç: lab telafi edilemez, raporu hocayla konuşulur). Telafi sürerken günlük "Bugünün tekrarı / Yarına
-# hazırlık" ve hafta sonu tekrar blokları YOKTUR: okul çalışma zamanının tamamı telafiye gider (bootcamp aynen devam eder).
-# Kuyruk "yakalama" (chase) mantığıyla kurulur: telafi sürerken işlenen yeni dersler de kuyruğun sonuna eklenir, kuyruk
-# bugüne yetişince biter. Ardından her derse kapalı kitap kontrolü, sonra günlük tekrar/hazırlık düzeni başlar.
-# Haftalık ders programı (studyhub data/university.json "schedule" ile aynı; lablar hariç). Gün: 0 = Pazartesi.
-CLASS_WEEK = {0: ["CS1011", "CS1001"], 1: ["PHYS1002"], 2: ["PHYS1002"], 3: ["MATH1001", "PHYS1001", "ENEN1001", "CS1001"],
-              4: ["MATH1001", "PHYS1001", "CS1001"]}
-SEMESTER_START = __import__("datetime").date(2026, 9, 14)   # üni W1 Pazartesi
-# Plan başlamadan önce telafisi yapılmış dersler: bunların PLAN_START'tan önceki saatleri kuyruğa girmez (kapalı kitap kontrolü kalır).
-# Kaan, 14 Ekim 2026: "sadece cs1011 telafi yapıldı" (15 Ekim'de plan bir gün kaydı, başka bir şey yapılmadı) (Hafta 4 sayı sistemleri anlatımı birlikte çalışıldı; 12 Ekim dersi de aynı konu).
-DONE_BEFORE_START = {"CS1011"}
-CU_FIRST = {"MATH1001": "BUders videosunu izle (1.25x), LMS'teki o haftanın dosyasını oku; çözümlü örnekleri kapatıp kendin çöz, sonra 4 problem",
-            "PHYS1001": "Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 4 problem",
-            "PHYS1002": "Rehber Mühendis videosu + LMS'teki o haftanın dosyası; formülleri karta yaz, 3 problem",
-            "CS1001": "LMS'teki ders notunu/slaytı oku, örnek kodları bakmadan yazıp çalıştır",
-            "CS1011": "Akkaya videosu + LMS slaytları; bakmadan 5 maddelik özet yaz",
-            "ENEN1001": "Demirtaş videosu + kitapçıktaki ilgili ünite; ünitenin alıştırmalarını yap"}
-CU_NEXT = {"MATH1001": "aynı konunun devamı: LMS'te kalan dosya/örnekler, sonra 5 problem (önce kolaydan zora)",
-           "PHYS1001": "aynı konunun devamı: kalan örnekler + 4 problem; yanlışlar hata defterine",
-           "PHYS1002": "aynı konunun devamı: LMS'teki 'Examples' dosyaları + 3 problem; yanlışlar hata defterine",
-           "CS1001": "aynı haftanın devamı: ders kodlarını değiştirerek 3 küçük deneme yaz; o haftanın lab/ödevi varsa yap",
-           "CS1011": "aynı konunun devamı: slaytlardaki kavramları kendi cümlenle anlat (5 madde)",
-           "ENEN1001": "aynı ünitenin devamı: konunun kalıbıyla 1 paragraf yaz"}
-CU_DONE = {"MATH1001": "problemler çözüldü, takıldığın soru işaretlendi", "PHYS1001": "formül kartı + problemler bitti",
-           "PHYS1002": "formül kartı + problemler bitti", "CS1001": "kodlar bakmadan çalışıyor",
-           "CS1011": "özet slaytlarla karşılaştırıldı", "ENEN1001": "alıştırmalar/paragraf bitti"}
-CU_CHECK = {"MATH1001": "kapalı kitap 6 karışık problem (limit, süreklilik, türev kuralları, uygulamalar)",
-            "PHYS1001": "kapalı kitap 5 problem (birim/boyut analizi, vektör, hareket)",
-            "PHYS1002": "kapalı kitap 4 problem (Coulomb, elektrik alan, Gauss)",
-            "CS1001": "bakmadan 3 küçük program yaz ve çalıştır (tipler, koşullar, döngüler)",
-            "CS1011": "kavramları bakmadan 10 madde yaz, slaytlarla karşılaştır",
-            "ENEN1001": "kalıplarla 1 paragraf yaz, kitapçıktaki örnekle karşılaştır"}
-CU_CHECK_ORDER = ("MATH1001", "PHYS1001", "PHYS1002", "CS1001", "CS1011", "ENEN1001")
-# Gün başına telafi dersi (Kaan, 8 Ekim: "yoğun çalışıp yakalayalım", tempo kartında "Çok yoğun"): hafta içi 7,
-# Perşembe (7 saat ders) 5, hafta sonu 9 üst sınır; asıl sınır günün boş saatleri (day_clock.free_slots). İlk gün en çok 3.
-CU_LOAD = {0: 7, 1: 7, 2: 7, 3: 5, 4: 7, 5: 9, 6: 9}
-CU_FIRST_DAY_LOAD = 3
-CU_CHECK_PER_DAY = 3
+# Vize kampı kuyruğu (Kaan, 21 Ekim 2026): "hiçbir telafi yapmadım, sistemi tamamen sıfırla. 21 Ekim Çarşamba 18.30 vize kampı başlıyor;
+# CS 1011 dahil derslerden hiçbir şey bilmeyen bir öğrenciyi 2 haftalık vize kampına sokuyoruz." + "bir ders bitmeden diğerine
+# geçilmeyecek, ders ders ilerleyeceğiz; Outlook'ta vize konularını söyleyen mail varsa ona göre." Telafi kuyruğu kalktı.
+# Kuyruk ders ders kurulur: bir dersin bütün vize konuları (sıfırdan öğren → örnek → soru) + kapalı kitap deneme bitmeden
+# sonraki derse geçilmez. Her görev 60 dk; günün boş saatlerine (day_clock.free_slots) sırayla yerleşir. Bitmeyen görev studyhub'da
+# ertesi günün başına gelir (role "camp"), yani sıra kaymaz. Öğrenme bitince kalan saatler sınav öncesi tekrar turlarıdır.
+# Hocaların mail/LMS duyurusundaki vize konuları studyhub'da ilgili dersin görevinde gösterilir (worker exam_scope_pending).
+import datetime as _dd
 GUN = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
 AY = ["", "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
+# Vize tarihleri: OBS sınav programı gelince buraya yaz ({"MATH1001": date(2026, 11, 2), ...}); dersler tarih sırasına girer
+# (sınavı önce olan ders önce çalışılır). Tarihi bilinmeyen dersler ağırlık sırasıyla arkaya.
+VIZE_DATES = {}
+VIZE_DEFAULT_ORDER = ["MATH1001", "PHYS1001", "PHYS1002", "CS1011", "CS1001", "ENEN1001"]
+# Ders → [(üni haftası, konu, görev türleri)]. L1/L2 = sıfırdan öğren (1/2, 2/2), L = tek blokta öğren, P = soru çözümü, K = kod yaz.
+VIZE_UNITS = {
+    "MATH1001": [(u, MATH[u], "L1 L2 P") for u in range(2, 7)] + [(7, "Area between curves, volume", "L1 L2 P")],
+    "PHYS1001": [(2, "Physics and measurement; units, significant figures, vectors intro", "L P")] + [(u, PHYS1[u], "L1 L2 P") for u in range(3, 8)],
+    "PHYS1002": [(u, PHYS2[u], "L1 L2 P") for u in range(2, 8)],
+    "CS1011": [(2, CS1011[2], "L"), (3, CS1011[3], "L"), (4, CS1011[4], "L P"), (5, CS1011[5], "L P"), (6, CS1011[6], "L"), (7, CS1011[7], "L P")],
+    "CS1001": [(1, CS1001[1], "L")] + [(u, CS1001[u], "L K") for u in range(2, 8)] + [(8, "Strings (vize kapsamı: mail/LMS duyurusuna bak)", "L K"), (9, "Lists (syllabus: vize Lists'e kadar)", "L K")],
+    "ENEN1001": [(u, ENEN[u], "L") for u in range(2, 7)] + [(7, "Midterm practice: paragraf türleri + gramer", "P")],
+}
+VZ_LEARN = {"MATH1001": "BUders videosunu izle (1.25x; her örnekte durdur, önce sen çöz), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku",
+            "PHYS1001": "Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku",
+            "PHYS1002": "Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku",
+            "CS1011": "Akkaya videosunu izle, sonra LMS slaytlarını/konu anlatımı PDF'ini oku",
+            "CS1001": "Özmen ders notunun ilgili bölümünü oku; her örnek kodu Thonny'de kendin yazıp çalıştır (kopyala-yapıştır yok)",
+            "ENEN1001": "Demirtaş videosu + kitapçıktaki ünite; konunun kalıbını (yapı, bağlaçlar, gramer) karta yaz"}
+VZ_L2 = {"MATH1001": "çözümlü örnekleri kapat, kendin çöz, sonra çözümle karşılaştır; takıldığın adımı işaretle. Kuralları ve formülleri karta yaz",
+         "PHYS1001": "çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et",
+         "PHYS1002": "çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et"}
+VZ_PRACTICE = {"MATH1001": "en az 8 problem (kolaydan zora): LMS örnekleri, kitabın bölüm sonu, Sorular sekmesindeki o haftanın soruları",
+               "PHYS1001": "en az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce verilenleri ve birimleri yaz, şekil çiz",
+               "PHYS1002": "en az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce şekil, yükler ve yönler",
+               "CS1011": "konunun soru tipleri: Sorular sekmesindeki o haftanın soruları + slayttaki örnekleri bakmadan yeniden çöz (doğruluk tablosu, sayı dönüşümü, 2's complement)",
+               "ENEN1001": "LMS'teki midterm practice dosyası: bir paragraf yaz (süre tut), kitapçıktaki örnekle karşılaştır; gramer alıştırmaları"}
+VZ_CODE = "bakmadan 3 küçük program yaz ve çalıştır (ders örneklerinin benzeri, önce kağıtta ne yazdıracağını tahmin et); LMS'teki o haftanın lab/ödev sorularını tekrar çöz"
+VZ_DONE = {"L1": "konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun", "L2": "çözümlü örnekleri bakmadan çözebiliyorsun",
+           "L": "konuyu 5 maddede bakmadan anlatabiliyorsun", "P": "sorular bitti, yanlışlar hata defterinde", "K": "programlar bakmadan çalışıyor"}
+VZ_MOCK = {"MATH1001": "kapalı kitap 8 karışık problem (limit, türev, uygulamalar, integral)", "PHYS1001": "kapalı kitap 6 problem (birim, vektör, 1-2 boyutlu hareket, Newton)",
+           "PHYS1002": "kapalı kitap 6 problem (Coulomb, alan, Gauss, potansiyel, kondansatör, akım)", "CS1011": "kapalı kitap: 10 kavram sorusu + 2 kapı/doğruluk tablosu + 3 sayı dönüşümü",
+           "CS1001": "bakmadan 4 program yaz (koşul, döngü, fonksiyon, string/list) + 3 kod izleme (çıktıyı tahmin et)", "ENEN1001": "süre tutarak 1 paragraf + gramer alıştırması"}
+VZ_LOAD = {0: 7, 1: 7, 2: 7, 3: 6, 4: 7, 5: 8, 6: 8}    # gün başına en çok görev; asıl sınır günün boş saatleri
 
-def _sessions_on(d):
-    """O gün işlenen teorik dersler [(tarih, ders, üni haftası)]; tatil ve dönem öncesi boş."""
-    if d < SEMESTER_START or d in C.HOLIDAYS: return []
-    return [(d, c, (d - SEMESTER_START).days // 7 + 1) for c in CLASS_WEEK.get(d.weekday(), [])]
+def vize_order():
+    far = _dd.date(2100, 1, 1)
+    return sorted(VIZE_DEFAULT_ORDER, key=lambda c: (VIZE_DATES.get(c, far), VIZE_DEFAULT_ORDER.index(c)))
 
-def _with_index(ses):
-    """Her derse (haftadaki kaçıncı saati, haftadaki saat sayısı) ekler."""
+def _vz_task(c, u, topic, kind, ti, tn):
+    name = COURSE_NAME[c]
+    label = {"L1": "Öğren 1/2", "L2": "Örnekler 2/2", "L": "Öğren", "P": "Soru çözümü", "K": "Kod yaz"}[kind]
+    head = f"{name} {ti}/{tn} · {label}: {topic.rstrip('.')} (üni W{u})."      # başlık: görevler birbirinden ayırt edilsin
+    if kind in ("L1", "L"):
+        how = VZ_LEARN[c] + "." + (" Her yeni tanımı/formülü karta yaz." if kind == "L" else " Bu blok 1/2: kavram.")
+        links = vids(c, u, 2)
+    elif kind == "L2":
+        how = VZ_L2[c][0].upper() + VZ_L2[c][1:] + "."; links = []
+    elif kind == "K":
+        how = VZ_CODE[0].upper() + VZ_CODE[1:] + "."; links = []
+    else:
+        how = VZ_PRACTICE[c][0].upper() + VZ_PRACTICE[c][1:] + "."; links = []
+    done = f"Bitti sayılır: {VZ_DONE[kind]}."
+    return dict(blk(" ".join([head, how, done]), links), steps=[head, how, done])
+
+def vize_queue():
+    """Sıralı görev listesi: ders ders (vize_order), her dersin sonunda kapalı kitap deneme; ardından tekrar turları için ders sırası."""
     out = []
-    for x in ses:
-        same = [y for y in ses if y[1] == x[1] and y[2] == x[2]]
-        out.append(tuple(x) + (same.index(x) + 1, len(same)))
+    for c in vize_order():
+        units = VIZE_UNITS[c]
+        for ti, (u, topic, kinds) in enumerate(units, 1):
+            out += [_vz_task(c, u, topic, k, ti, len(units)) for k in kinds.split()]
+        head = f"{COURSE_NAME[c]} · DERS SONU DENEME (W{units[0][0]}–W{units[-1][0]})."
+        body = f"{VZ_MOCK[c]}; 45 dk süre tut, 15 dk yanlış analizi."
+        tail = "Bitti sayılır: %70 ve üstü. Altındaysa en zayıf konunun soru bloğunu tekrar et; sonraki derse ancak bundan sonra geç."
+        out.append(dict(blk(" ".join([head, body, tail])), steps=[head, body, tail]))
     return out
 
-def chase_schedule():
-    """[(gün, [öğe, ...])]: PLAN_START'tan itibaren her gün kuyruktan CU_LOAD kadar öğe alınır; o güne kadar işlenen
-    dersler (o günkü dahil) kuyruğa girer. Öğe = ("s", (tarih, ders, hafta, i, n)) ders telafisi ya da ("c", ders) kapalı kitap
-    kontrolü. Birikmiş dersler ilk kez bitince kontroller kuyruğa eklenir; kuyruk tamamen boşalınca (bugüne yetişildi) biter."""
-    import datetime as _d
-    queue = []; d = SEMESTER_START
-    while d < C.PLAN_START:
-        queue += [x for x in _sessions_on(d) if x[1] not in DONE_BEFORE_START]; d += _d.timedelta(days=1)
-    days = []; d = C.PLAN_START; seen = []; checks = False
-    while True:
-        queue += _sessions_on(d)
-        n = min(CU_FIRST_DAY_LOAD if d == C.PLAN_START else CU_LOAD[d.weekday()], len(day_clock.free_slots(d)))   # saat düzeninde boş yer kadar
-        take = []
-        while len(take) < n and queue:
-            x = queue.pop(0); take.append(x)
-            if not queue and not checks:
-                queue += [("c", c) for c in CU_CHECK_ORDER]; checks = True
-        days.append((d, take)); seen += [x for x in take if x[0] != "c"]
-        d += _d.timedelta(days=1)
-        if not queue and checks: break
-        assert d < C.PLAN_START + _d.timedelta(days=60), "telafi kuyruğu bitmiyor: CU_LOAD çok düşük"
-    idx = {x[:3]: x for x in _with_index(seen)}
-    return [(day, [x if x[0] == "c" else ("s", idx[x[:3]]) for x in take]) for day, take in days]
+def _vz_review(c, r):
+    name = COURSE_NAME[c]
+    head = f"{name} · sınav öncesi tekrar {r}."
+    body = "Yeni konu yok: hata defteri + formül/kavram kartları, sonra en zayıf 2 konudan 4'er soru (bakmadan)."
+    tail = "OBS sınav programına göre: bu dersin sınavı geçtiyse bloğu sınavı en yakın derse kullan; sınavdan önceki akşam o dersin kartlarını oku."
+    return dict(blk(" ".join([head, body, tail])), steps=[head, body, tail])
 
-def missed_sessions():
-    """Telafi kuyruğundaki bütün dersler (yakalama dahil), işlendiği sırayla."""
-    return [x for _, take in chase_schedule() for t, x in take if t == "s"]
-
-def _cu_session(k, total, d, c, u, i, n):
-    t = SYL[c].get(u)
-    head = f"Telafi {k}/{total} — {COURSE_NAME[c]}, üni W{u}: {d.day} {AY[d.month]} {GUN[d.weekday()]} dersi" + (f" ({i}/{n})" if n > 1 else "") + "."
-    topic = f"Konu: {t}." if t else "Konu: syllabus'ta yok — LMS'te o haftanın bölümündeki dosyalara ve duyurulara bak."
-    how = (CU_FIRST if i == 1 else CU_NEXT)[c] + "."
-    links = vids(c, u, 2) if i == 1 else []
-    if i == 1 and not links and c in V.SOURCES:
-        # Bu haftaya eşleşmiş video yok (üni W1 çoğu derste tanıtım haftası): "videoyu izle" deyip linksiz bırakma (Kaan, 8 Ekim:
-        # "akkaya video linki yok"); oynatma listesini ver ve haftanın LMS dosyasına yönlendir.
-        src = V.SOURCES[c]
-        how = (f"Bu haftaya eşleşmiş video yok (W{u} genelde dersin tanıtım haftası): LMS'teki o haftanın slaytını ve syllabus'u oku; "
-               f"{src['name'].split(' — ')[0]} oynatma listesinin ilk videosuyla konuya giriş yapabilirsin.")
-        links = [(f"{src['name']} — oynatma listesi", f"https://www.youtube.com/playlist?list={src['pl']}")]
-    done = f"Bitti sayılır: {CU_DONE[c]}. Anlamadığın yeri derste sormak için not al."
-    return dict(blk(" ".join([head, topic, how, done]), links), steps=[head, topic, how, done])
-
-def catchup_days():
-    """{tarih: [blok, ...]}: kuyruktaki her ders saati ayrı bir Telafi görevi, sonunda derslere kapalı kitap kontrolü. Saat yok.
-    Bu tarihlerde günlük tekrar/hazırlık blokları üretilmez (export.py)."""
-    sched = chase_schedule()
-    total = sum(len(t) for _, t in sched)
-    flat = [it for _, t in sched for it in t]
-    first_c = next(i for i, it in enumerate(flat) if it[0] == "c")
-    last_w = max(x[2] for kind, x in flat[:first_c] if kind == "s")      # kontrol, o ana kadar çalışılan haftaları kapsar
-    out = {}; k = 0
-    for d, take in sched:
+def camp_queue_days():
+    """{tarih: [görev, ...]}: PLAN_START'tan güz vize kampının son gününe kadar. Önce vize_queue sırayla, sonra tekrar turları."""
+    end = max(x['end'] for x in C.CAL if x['kind'] == 'camp' and x['camp']['exam'] == 'vize' and x['camp']['sem'] == 'fall')
+    q = vize_queue(); order = vize_order(); out = {}; d = C.PLAN_START; r = 0; k = 0
+    while d <= end:
+        n = min(VZ_LOAD[d.weekday()], len(day_clock.free_slots(d)))
         lst = []
-        for kind, x in take:
-            k += 1
-            if kind == "s":
-                lst.append(_cu_session(k, total, *x)); continue
-            c = x
-            head = f"Telafi {k}/{total} — kapalı kitap kontrolü: {COURSE_NAME[c]}."
-            body = f"W1–W{last_w}: {CU_CHECK[c]}."
-            tail = "Doğru çıkmayan konu → hata defteri + videosunu tekrar izle."
-            lst.append(dict(blk(" ".join([head, body, tail])), steps=[head, body, tail]))
-        if k == total:
-            last = lst[-1]; extra = " Telafi bununla kapanır; yarından itibaren günlük tekrar/hazırlık başlar."
-            last["steps"][-1] += extra; last["text"] += extra
-        out[d] = lst
+        for _ in range(n):
+            if q: lst.append(q.pop(0)); continue
+            c = order[r % len(order)]; lst.append(_vz_review(c, r // len(order) + 1)); r += 1
+        out[d] = lst; d += _dd.timedelta(days=1)
+    assert not q, f"vize kampı kuyruğu bitmiyor: {len(q)} görev artıyor"
     return out
+
 
 def uni_note_fall(n, u):
     bw = CS_BW.get(u)
@@ -338,13 +312,35 @@ def camp_tasks(w):
     from templates import WEEK_TEMPLATES, DAY
     out = []
     for dpat in WEEK_TEMPLATES[w['template']]:
-        for b in DAY[dpat]:
+        for b in DAY.get(dpat) or []:
             if b['kind'] == 'bc':
                 out.append(CAMP_TASK["review"] if b['role'] == 'review' else CAMP_TASK["maint"])
     return out
 
+def _vize_queue_camp(w):
+    cp = w['camp']
+    return cp['sem'] == 'fall' and cp['exam'] == 'vize'
+
+def camp_phase(w):
+    """(ad, yöntem): güz vize kampı ders ders sıfırdan; diğer kamplar PHASE düzeni."""
+    if not _vize_queue_camp(w): return PHASE[w['camp']['idx']]
+    if w['camp']['examweek']:
+        return ("Vize haftası", "kalan dersin konuları bitince sınav öncesi tekrar turları: hata defteri + kartlar + zayıf konulardan soru; sınavdan önceki akşam o dersin kartları")
+    return ("Sıfırdan, ders ders", "bir dersin bütün vize konuları (video + LMS → çözümlü örnek → soru) ve kapalı kitap denemesi bitmeden sonraki derse geçilmez")
+
+def camp_gate(w):
+    if not _vize_queue_camp(w):
+        return ["Her günün 3–4 üniversite bloğu yapıldı", "Hata defteri güncel", "Sınav programına göre sıra güncellendi"]
+    return ["Günün kamp görevleri bitti (bitmeyen ertesi günün başına gelir)", "Biten dersin kapalı kitap denemesi %70+", "Hata defteri ve formül/kavram kartları güncel"]
+
 def camp_note(w):
     cp = w['camp']; u = w['uni_week']
+    if _vize_queue_camp(w):
+        order = " → ".join(COURSE_NAME[c] for c in vize_order())
+        return (f"Vize kampı (Kaan, 21 Ekim 2026: sıfırdan, ders ders). Sıra: {order}. Bir dersin bütün vize konuları ve kapalı kitap denemesi bitmeden "
+                "sonraki derse geçilmez; bitmeyen görev ertesi günün başına gelir. Her görev 60 dk, 15 dk mola. Hocanın mail/LMS'te duyurduğu vize "
+                "konuları görevin içinde görünür (studyhub); kapsam farklıysa duyuru geçerlidir. Dersler ve lablar devam ediyor: derse gir, "
+                "derste anlatılanı not al. OBS vize programı gelince ders sırası sınav tarihine göre yeniden kurulur (sınavı önce olan önce).")
     if cp['sem'] == 'fall':
         return (f"Bu hafta bootcamp DURUR (Kaan kuralı: sınavdan 2 hafta önce kamp). Üni W{u}: CS 1001 {CS1001.get(u,'—')} · Matematik I {MATH.get(u,'—')} · Fizik I {PHYS1.get(u,'—')} · "
                 f"İngilizce {ENEN.get(u,'—')} · Etik {CS1011.get(u,'—')}. Ağırlık sırası: Matematik I (vize %50, final %50) → Fizik I (%40/%60) → CS 1011 (%35/%50) → İngilizce (%40/%40) → CS 1001 (%30/%45) → Fizik II. "

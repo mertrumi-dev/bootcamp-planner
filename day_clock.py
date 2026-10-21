@@ -36,7 +36,9 @@ def busy_on(d, with_us=False):
     x, pat = day_of(d)
     if pat is None: return []
     kinds = {"bc", "wr", "uni"} | ({"us"} if with_us else set())
-    busy = [rng(b['time']) for b in DAY[pat] if b['kind'] in kinds and b.get('time') and "–" in b['time'].replace("-", "–")]
+    pre_bc = d < C.BY_N[1]['start']                      # bootcamp başlamadan kamp "koruma" bloğu yok (export.py)
+    busy = [rng(b['time']) for b in DAY[pat] if b['kind'] in kinds and b.get('time') and "–" in b['time'].replace("-", "–")
+            and not (pre_bc and b['kind'] == 'bc' and b.get('role') == 'maint')]
     lab = LABS.get(d.weekday())
     if lab and x.get(lab[0]) and d not in C.HOLIDAYS: busy.append(lab[1])
     return sorted(busy)
@@ -53,7 +55,9 @@ def free_slots(d, with_us=False):
     """Telafi için boş saatler (başlangıç dakikası listesi), yemekler ayrıldıktan sonra."""
     busy = busy_on(d, with_us)
     lo, hi = WINDOW[d.weekday()]
-    for a, b in MEALS:                                   # yemek: aralıkta ilk boş 45 dk
+    first = d == C.PLAN_START
+    if first: lo = C.PLAN_START_MIN                      # ilk gün akşam başlar; yemek öncesinde
+    for a, b in (() if first else MEALS):                                   # yemek: aralıkta ilk boş 45 dk
         t = _first_free(busy, a, b + MEAL, MEAL, a)
         if t is not None: busy = sorted(busy + [(t, t + MEAL)])
     out = []; t = lo
