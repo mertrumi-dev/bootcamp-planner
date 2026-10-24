@@ -107,6 +107,7 @@ def unistudy_fall(n, u):
         "sun": sun,
     }
 
+# 23 Ekim 2026 yeniden başlangıç: kamp Cuma 21:47'de başlar (calendar_plan.PLAN_START); Matematik I hocanın ders notu sırasıyla (MATH_LECTURES).
 # Vize kampı kuyruğu (Kaan, 21 Ekim 2026): "hiçbir telafi yapmadım, sistemi tamamen sıfırla. 21 Ekim Çarşamba 18.30 vize kampı başlıyor;
 # CS 1011 dahil derslerden hiçbir şey bilmeyen bir öğrenciyi 2 haftalık vize kampına sokuyoruz." + "bir ders bitmeden diğerine
 # geçilmeyecek, ders ders ilerleyeceğiz; Outlook'ta vize konularını söyleyen mail varsa ona göre." Telafi kuyruğu kalktı.
@@ -123,14 +124,29 @@ VIZE_DATES = {}
 VIZE_DEFAULT_ORDER = ["MATH1001", "PHYS1001", "PHYS1002", "CS1011", "CS1001", "ENEN1001"]
 # Ders → [(üni haftası, konu, görev türleri)]. L1/L2 = sıfırdan öğren (1/2, 2/2), L = tek blokta öğren, P = soru çözümü, K = kod yaz.
 VIZE_UNITS = {
-    "MATH1001": [(u, MATH[u], "L1 L2 P") for u in range(2, 7)] + [(7, "Area between curves, volume", "L1 L2 P")],
+    "MATH1001": None,       # aşağıda: MATH_LECTURES (hocanın ders notları sırası)
     "PHYS1001": [(2, "Physics and measurement; units, significant figures, vectors intro", "L P")] + [(u, PHYS1[u], "L1 L2 P") for u in range(3, 8)],
     "PHYS1002": [(u, PHYS2[u], "L1 L2 P") for u in range(2, 8)],
     "CS1011": [(2, CS1011[2], "L"), (3, CS1011[3], "L"), (4, CS1011[4], "L P"), (5, CS1011[5], "L P"), (6, CS1011[6], "L"), (7, CS1011[7], "L P")],
     "CS1001": [(1, CS1001[1], "L")] + [(u, CS1001[u], "L K") for u in range(2, 8)] + [(8, "Strings (vize kapsamı: mail/LMS duyurusuna bak)", "L K"), (9, "Lists (syllabus: vize Lists'e kadar)", "L K")],
     "ENEN1001": [(u, ENEN[u], "L") for u in range(2, 7)] + [(7, "Midterm practice: paragraf türleri + gramer", "P")],
 }
-VZ_LEARN = {"MATH1001": "BUders videosunu izle (1.25x; her örnekte durdur, önce sen çöz), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku",
+# Matematik I (23 Ekim 2026): kamp hocanın ders notlarının sırasıyla ilerler; Kaan bunları Türkçe konu anlatımı PDF'lerinden çalışıyor
+# (studyhub proje dosyaları okul/MATH1001/MATH1001_L<n>_*.pdf; her PDF'te "Sıra sende" soruları ve "Vizede nasıl soruluyor?" var).
+# Ders 1 ve Ders 2'nin 8.2'ye kadarı bitti (Kaan, 23 Ekim). Üni haftası yalnızca video ve LMS dosyası eşlemesi için: fonksiyonlar W1,
+# limit/süreklilik W2, türev W3. Zincir kuralı ve kapalı türev örnek vizede (Q5, Q7) var ama hocanın 7 notunda yok: not gelince çalışılır.
+MATH_LECTURES = [
+    (1, "Ders 2 PDF, Bölüm 8.3–9: özel üçgenler, periyot, çift/tek trig fonksiyonları, sin²+cos²=1, toplam formülleri", "L P"),
+    (2, "Ders 3 PDF: değişim hızı, kesen ve teğet doğru, limitin fikri, limit kuralları, eşlenik ile limit", "L1 L2 P"),
+    (2, "Ders 4 PDF: çarpanlara ayırarak limit, sıkıştırma teoremi, epsilon-delta (hocanın 3 adımlı δ yöntemi), tek taraflı limit, sinθ/θ", "L1 L2 P"),
+    (2, "Ders 5 PDF: trigonometrik limitler, süreklilik testi, parçalı fonksiyonda a, b bulma, sonsuzda limit", "L1 L2 P"),
+    (3, "Ders 6 PDF: asimptotlar, türevin tanımı, kuvvet/toplam/çarpım kuralları", "L1 L2 P"),
+    (3, "Ders 7 PDF: bölüm kuralı, yüksek mertebe türev, hız-ivme, trigonometrik türevler", "L1 L2 P"),
+    (3, "Zincir kuralı ve kapalı türev (örnek vize Q5, Q7; hocanın notu LMS'e gelince, gelmediyse BUders videoları)", "L P"),
+]
+VIZE_UNITS["MATH1001"] = MATH_LECTURES
+
+VZ_LEARN = {"MATH1001": "Konu anlatımı PDF'inin bu kısmını oku, her 'Sıra sende' sorusunu cevaba bakmadan kağıtta çöz; takıldığın yerde BUders videosunu izle (1.25x, örnekte durdur, önce sen çöz)",
             "PHYS1001": "Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku",
             "PHYS1002": "Rehber Mühendis videosunu izle (örnekte durdur, önce sen dene), sonra LMS'teki o haftanın dosyasını/konu anlatımı PDF'ini oku",
             "CS1011": "Akkaya videosunu izle, sonra LMS slaytlarını/konu anlatımı PDF'ini oku",
@@ -139,7 +155,7 @@ VZ_LEARN = {"MATH1001": "BUders videosunu izle (1.25x; her örnekte durdur, önc
 VZ_L2 = {"MATH1001": "çözümlü örnekleri kapat, kendin çöz, sonra çözümle karşılaştır; takıldığın adımı işaretle. Kuralları ve formülleri karta yaz",
          "PHYS1001": "çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et",
          "PHYS1002": "çözümlü örnekleri kapat, kendin çöz; formülleri birimleriyle karta yaz, her formülün ne zaman kullanıldığını bir cümleyle not et"}
-VZ_PRACTICE = {"MATH1001": "en az 8 problem (kolaydan zora): LMS örnekleri, kitabın bölüm sonu, Sorular sekmesindeki o haftanın soruları",
+VZ_PRACTICE = {"MATH1001": "en az 8 problem (kolaydan zora): PDF'teki 'Vizede nasıl soruluyor?' bölümü, örnek vizenin (MIDTERM_2) bu konudaki sorusu, Thomas bölüm sonu (tek numaralılar, cevap kitabın sonunda)",
                "PHYS1001": "en az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce verilenleri ve birimleri yaz, şekil çiz",
                "PHYS1002": "en az 6 problem: LMS örnekleri + bölüm sonu; her soruda önce şekil, yükler ve yönler",
                "CS1011": "konunun soru tipleri: Sorular sekmesindeki o haftanın soruları + slayttaki örnekleri bakmadan yeniden çöz (doğruluk tablosu, sayı dönüşümü, 2's complement)",
@@ -147,7 +163,7 @@ VZ_PRACTICE = {"MATH1001": "en az 8 problem (kolaydan zora): LMS örnekleri, kit
 VZ_CODE = "bakmadan 3 küçük program yaz ve çalıştır (ders örneklerinin benzeri, önce kağıtta ne yazdıracağını tahmin et); LMS'teki o haftanın lab/ödev sorularını tekrar çöz"
 VZ_DONE = {"L1": "konunun ana fikrini 3 cümleyle bakmadan anlatabiliyorsun", "L2": "çözümlü örnekleri bakmadan çözebiliyorsun",
            "L": "konuyu 5 maddede bakmadan anlatabiliyorsun", "P": "sorular bitti, yanlışlar hata defterinde", "K": "programlar bakmadan çalışıyor"}
-VZ_MOCK = {"MATH1001": "kapalı kitap 8 karışık problem (limit, türev, uygulamalar, integral)", "PHYS1001": "kapalı kitap 6 problem (birim, vektör, 1-2 boyutlu hareket, Newton)",
+VZ_MOCK = {"MATH1001": "örnek vize MIDTERM_2'yi kapalı kitap çöz (fonksiyon/kaydırma, teğet, epsilon-delta, süreklilik, limit, türev)", "PHYS1001": "kapalı kitap 6 problem (birim, vektör, 1-2 boyutlu hareket, Newton)",
            "PHYS1002": "kapalı kitap 6 problem (Coulomb, alan, Gauss, potansiyel, kondansatör, akım)", "CS1011": "kapalı kitap: 10 kavram sorusu + 2 kapı/doğruluk tablosu + 3 sayı dönüşümü",
            "CS1001": "bakmadan 4 program yaz (koşul, döngü, fonksiyon, string/list) + 3 kod izleme (çıktıyı tahmin et)", "ENEN1001": "süre tutarak 1 paragraf + gramer alıştırması"}
 VZ_LOAD = {0: 7, 1: 7, 2: 7, 3: 6, 4: 7, 5: 8, 6: 8}    # gün başına en çok görev; asıl sınır günün boş saatleri
@@ -337,7 +353,7 @@ def camp_note(w):
     cp = w['camp']; u = w['uni_week']
     if _vize_queue_camp(w):
         order = " → ".join(COURSE_NAME[c] for c in vize_order())
-        return (f"Vize kampı (Kaan, 21 Ekim 2026: sıfırdan, ders ders). Sıra: {order}. Bir dersin bütün vize konuları ve kapalı kitap denemesi bitmeden "
+        return (f"Vize kampı (Kaan, 21 Ekim 2026: sıfırdan, ders ders; 23 Ekim Cuma 21:47 yeniden başladı, Matematik I Ders 1 ve Ders 2 8.2'ye kadar bitti). Sıra: {order}. Bir dersin bütün vize konuları ve kapalı kitap denemesi bitmeden "
                 "sonraki derse geçilmez; bitmeyen görev ertesi günün başına gelir. Her görev 60 dk, 15 dk mola. Hocanın mail/LMS'te duyurduğu vize "
                 "konuları görevin içinde görünür (studyhub); kapsam farklıysa duyuru geçerlidir. Dersler ve lablar devam ediyor: derse gir, "
                 "derste anlatılanı not al. OBS vize programı gelince ders sırası sınav tarihine göre yeniden kurulur (sınavı önce olan önce).")

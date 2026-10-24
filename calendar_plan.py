@@ -15,8 +15,10 @@ START = _dt.date(2026, 9, 28)          # takvim haftası 1 (Pazartesi); kamp num
 # Eski not: Plan 15 Ekim Perşembe başlar (Kaan, 15 Ekim 2026: "15 ekim ilk gün yapalım"; önceki denemeler 6, 7, 8, 10 ve 14 Ekim; 14 Ekim'de
 # yalnızca CS 1011 telafisinin yapıldığını söyledi). Takvim haftası 3'ün Pazartesi–Çarşamba'sı (12–14 Ekim) plan dışı: o haftanın
 # şablonu "_START" sürümüdür (Perşembe–Pazar), Hafta 1'in görevleri bu dört güne sığar.
-PLAN_START = _dt.date(2026, 10, 21)
-PLAN_START_MIN = 18 * 60 + 30          # ilk gün 18:30'da başlar (Kaan, 21 Ekim 2026: "21 ekim çarşamba 18.30 vize kampı başlangıcı")
+# 23 Ekim 2026 (Kaan): "matematik L1, L2 8.3'e kadar geldim, gerisini yapamadım; 23 Ekim Cuma 21.47 şu an baştan başlat".
+# Kamp yine sıfırdan ama Cuma 21:47'de başlar; Matematik I'de hocanın 1. dersi ve 2. dersin 8.2'ye kadarı bitti (uni_sync.MATH_LECTURES).
+PLAN_START = _dt.date(2026, 10, 23)
+PLAN_START_MIN = 21 * 60 + 47          # ilk gün 21:47'de başlar (ilk görev 22:00)
 # Telafi kuyruğu 21 Ekim 2026'da kaldırıldı; plan güz vize kampıyla başlar (uni_sync.camp_queue_days: ders ders, sıfırdan).
 # Lab haftaları (Kaan, 8 Ekim 2026): iki lab ayrı sırayla, iki haftada bir.
 #   Fizik I Lab (Pzt, PHYL 1001): 5 Ekim yapıldı → çift numaralı takvim haftaları (5, 19 Ekim, 2 Kasım ...)  → lab_default
