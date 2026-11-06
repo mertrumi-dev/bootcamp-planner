@@ -21,38 +21,39 @@ LAB_THU_US = "Lab haftası (Fizik II Lab 09:00–12:00, PHYL 1002): önce lab ra
 LAB_THU = "Lab haftası: sabah Fizik II Lab 09:00–12:00 (PHYL 1002). Önce lab raporunu yaz, sonra bu görev."
 
 DAY = {
-    # Ritim (Kaan, 3 Ekim 2026): hafta içi 2 sa bootcamp + 2 sa ders çalışması (o günün tekrarı + yarına hazırlık);
-    # Perşembe 7 saat ders olduğu için bootcamp 1 saat, kalan saat Cumartesiye; hafta sonu ağır bootcamp +
-    # Cumartesi haftanın tekrarı, Pazar gelecek haftaya hazırlık. Slot sayıları eski şablonla aynı (görevler değişmez).
+    # Ritim (Kaan, 3 Ekim 2026): hafta içi 2 sa bootcamp; Perşembe 7 saat ders olduğu için bootcamp 1 saat, kalan saat Cumartesiye;
+    # hafta sonu ağır bootcamp. Slot sayıları eski şablonla aynı (görevler değişmez).
+    # Ders çalışması (Kaan, 6 Kasım 2026: "günde 1 saat hangi derse çalışacağım, günlük ders tekrarı da olabilir, derslere gidicem"):
+    # her gün tek 60 dk blok, o günün dersi belli (uni_sync.unistudy_fall / DAY_STUDY). Eskiden günde 2 saat (tekrar + hazırlık).
     "fall_mon_A": [BC("09:30–11:30", 120, lab=LAB_MON),
                    UNI("12:00–14:00", "CS 1011 Bilgisayar Mühendisliğine Giriş ve Etik"),
                    UNI("16:00–17:50", "CS 1001 Programlamaya Giriş I"),
-                   US("19:00–20:00", 60, "mon_rev", lab=LAB_MON_US), US("20:15–21:15", 60, "mon_prep")],
+                   US("19:00–20:00", 60, "mon", lab=LAB_MON_US)],
     "fall_mon_B": [BC("09:30–10:30", 60, lab=LAB_MON), BC("10:40–11:40", 60, lab=LAB_MON),
                    UNI("12:00–14:00", "CS 1011 Bilgisayar Mühendisliğine Giriş ve Etik"),
                    UNI("16:00–17:50", "CS 1001 Programlamaya Giriş I"),
-                   US("19:00–20:00", 60, "mon_rev", lab=LAB_MON_US), US("20:15–21:15", 60, "mon_prep")],
+                   US("19:00–20:00", 60, "mon", lab=LAB_MON_US)],
     "fall_tue":   [BC("09:30–10:30", 60), BC("10:45–11:45", 60),
                    UNI("14:00–16:00", "PHYS 1002 Fizik II"),
-                   US("17:00–18:00", 60, "tue_rev"), US("18:15–19:15", 60, "tue_prep")],
+                   US("17:00–18:00", 60, "tue")],
     "fall_wed":   [UNI("11:00–12:00", "PHYS 1002 Fizik II"),
                    BC("13:30–14:30", 60), BC("14:40–15:40", 60),
-                   US("16:00–17:00", 60, "wed_rev"), US("17:15–18:15", 60, "wed_prep")],
+                   US("16:00–17:00", 60, "wed")],
     "fall_thu":   [UNI("09:00–11:00", "MATH 1001 Matematik I"),
                    UNI("11:00–13:00", "PHYS 1001 Fizik I"),
                    UNI("13:00–16:00", "ENEN 1001 Mühendisler için İngilizce I"),
                    UNI("16:00–16:50", "CS 1001 Programlamaya Giriş I"),
-                   US("17:30–18:30", 60, "thu_rev", lab=LAB_THU_US), US("18:45–19:45", 60, "thu_prep"),
+                   US("17:30–18:30", 60, "thu", lab=LAB_THU_US),
                    BC("20:15–21:15", 60, note="Uzun ders günü: bootcamp 1 saat, kalan 1 saat Cumartesi bloğunda")],
     "fall_fri":   [UNI("09:00–11:00", "MATH 1001 Matematik I"),
                    UNI("11:00–12:00", "PHYS 1001 Fizik I"),
                    UNI("14:00–15:50", "CS 1001 Programlamaya Giriş I"),
                    BC("16:30–17:30", 60), BC("17:40–18:40", 60),
-                   US("19:00–20:00", 60, "fri_rev"), US("20:15–21:15", 60, "fri_prep")],
-    "fall_sat_A": [BC("09:30–11:30", 120), BC("11:45–13:45", 120), US("17:00–18:30", 90, "sat"), FREE],
-    "fall_sat_B": [BC("09:30–11:30", 120), BC("11:45–13:45", 120), BC("14:30–16:30", 120), US("17:00–18:30", 90, "sat"), FREE],
+                   US("19:00–20:00", 60, "fri")],
+    "fall_sat_A": [BC("09:30–11:30", 120), BC("11:45–13:45", 120), US("17:00–18:00", 60, "sat"), FREE],
+    "fall_sat_B": [BC("09:30–11:30", 120), BC("11:45–13:45", 120), BC("14:30–16:30", 120), US("17:00–18:00", 60, "sat"), FREE],
     "fall_sun":   [BC("10:00–11:30", 90, role="review"), BC("11:45–12:45", 60, role="check"),
-                   US("14:00–15:30", 90, "sun"), WR],
+                   US("14:00–15:00", 60, "sun"), WR],
     # Sınav haftası (Exam Mode): bootcamp bakım düzeyi, üniversite öncelikli
     "exam_day":   [BC("09:00–10:00", 60, role="maint", note="Sınav saatine göre kaydır; sınav günü sınav sonrasına al"),
                    US("10:30–12:00", 90, "exam1"), US("13:30–15:00", 90, "exam2"), US("16:00–17:30", 90, "exam3"), FREE],
@@ -157,14 +158,18 @@ _EXAM = {
     "exam2": "Sınav çalışması 2: ikinci öncelikli ders — problem çözümü, yanlışları listele (90 dk)",
     "exam3": "Sınav çalışması 3: zayıf konular — formül/kavram kartları, kendi kendine test (90 dk)",
 }
-_DAILY = {
-    "rev": "Bugünün tekrarı: bugünkü derslerin LMS özetlerini oku, dersteki örnekleri bakmadan çöz, yanlışlar hata defterine (60 dk)",
-    "prep": "Yarına hazırlık: yarınki derslerin konusunu videodan ve LMS özetinden önceden gör, sorularını not al (60 dk)",
-}
-US_DEFAULT_FALL = {**_EXAM, **{f"{d}_{k}": v for d in ("mon", "tue", "wed", "thu", "fri") for k, v in _DAILY.items()}}
-US_DEFAULT_FALL.update(
-    fri_prep="Ödev ve eksik kontrolü: Ödevler sekmesi, LMS duyuruları ve mailler; hafta sonuna kalan işleri listele (60 dk)",
-    sat="Haftanın tekrarı: bu haftanın tüm derslerinden problem + özet tekrarı, yanlışlar hata defterine (90 dk)",
-    sun="Gelecek haftaya hazırlık: gelecek haftanın konularına videodan ve LMS özetinden kısa giriş (90 dk)")
-US_DEFAULT_SPRING = {k: (v.replace("derslerin", "bahar derslerinin") if k not in _EXAM else v) for k, v in US_DEFAULT_FALL.items()}
+# Günlük 1 saat ders çalışması (6 Kasım 2026): ders günlerine göre; uni_sync.unistudy_fall haftanın konusu ve videolarıyla doldurur.
+US_DEFAULT_FALL = {**_EXAM,
+    "mon": "CS 1011 + CS 1001: bugünkü iki dersin tekrarı — ders notunu oku, örnekleri bakmadan yeniden yap (60 dk)",
+    "tue": "Fizik II: bugünkü dersin tekrarı — dersteki örnekleri bakmadan çöz + 3 problem (60 dk)",
+    "wed": "Fizik II: bugünkü dersin tekrarı — Salı + Çarşamba konusundan 4 problem (60 dk)",
+    "thu": "Matematik I: bugünkü dersin tekrarı — dersteki örnekleri bakmadan çöz + 4 problem (60 dk)",
+    "fri": "Fizik I: Perşembe + Cuma derslerinin tekrarı — örnekleri bakmadan çöz + 4 problem (60 dk)",
+    "sat": "Matematik I: haftanın tekrarı — Perşembe + Cuma konusundan 6 problem (60 dk)",
+    "sun": "CS 1001 + İngilizce: haftanın tekrarı — CS 1001 örneklerini bakmadan yaz; İngilizce'de dersteki kalıpla 1 paragraf (60 dk)"}
+# Bahar (Şubat 2027): ders adları OBS programı gelince yazılır; şimdilik gün başına 1 saat genel tekrar.
+US_DEFAULT_SPRING = {**_EXAM, **{d: "Bugünkü bahar derslerinin tekrarı (ders adı OBS programı gelince yazılacak): ders notunu oku, örnekleri bakmadan çöz + 3 problem (60 dk)"
+                                 for d in ("mon", "tue", "wed", "thu", "fri")},
+    "sat": "Haftanın tekrarı: bu haftanın en zor bahar dersinden 6 problem (60 dk)",
+    "sun": "Haftanın tekrarı: ikinci en zor bahar dersi — örnekleri bakmadan çöz + 4 problem (60 dk)"}
 SPRING_UNI_NAME = "Üniversite dersi — bahar programı (OBS'den güncelle; bu saat güz şablonundan)"

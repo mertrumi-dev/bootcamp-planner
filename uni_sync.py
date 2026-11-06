@@ -9,7 +9,7 @@ import day_clock
 # W1–W4 derste işlenene göre düzeltildi; W5–W7 bu hıza göre tahmini; W8'den sonrası (quiz/vize tarihleri sabit) syllabus'taki gibi.
 CS1001 = {1: "Introduction to computers and programming", 2: "Data types, variables, input/output, casting", 3: "Operators & conditionals (decision making)",
           4: "Chapter 4: Loops (while, for, range)", 5: "Loops (devam) + functions'a giriş (tahmini)", 6: "Functions (tahmini)",
-          7: "Functions deep dive (tahmini)", 8: "Strings + QUIZ 1 (Strings'e kadar)", 9: "Strings & lists + MIDTERM (Lists'e kadar, %30)", 10: "Lists",
+          7: "Functions deep dive (tahmini)", 8: "Strings", 9: "Strings & lists", 10: "Lists",
           11: "Tuples", 12: "Sets", 13: "Dictionaries + QUIZ 2 (Dictionaries'e kadar)", 14: "File I/O (persistence)", 15: "Dönem sonu / final hazırlığı"}
 MATH = {2: "Limits, continuity", 3: "Tangents and derivative, differentiation rules", 4: "Applications of differentiation: max/min, mean value theorem", 5: "Curve sketching, L'Hospital, optimization",
         6: "Area/distance, definite integrals, Fundamental Theorem of Calculus", 7: "Area between curves, volume", 8: "Area between curves, volume (devam)",
@@ -50,62 +50,57 @@ def vids(course, u, limit=4):
         out += V.videos_for("PHYS1001B", u, 3)
     return out
 
-# Güz ders günleri (data/university.json ile aynı): gün → o gün dersi olan kurslar
-DAY_COURSES = {"mon": ["CS1011", "CS1001"], "tue": ["PHYS1002"], "wed": ["PHYS1002"],
-               "thu": ["MATH1001", "PHYS1001", "ENEN1001", "CS1001"], "fri": ["MATH1001", "PHYS1001", "CS1001"]}
-REV = {"MATH1001": "dersteki örnekleri bakmadan yeniden çöz + 5 problem", "PHYS1001": "dersteki örnekleri bakmadan çöz + 4 problem",
-       "PHYS1002": "dersteki örnekleri bakmadan çöz + 4 problem", "CS1001": "son dersin örnek kodunu bakmadan yeniden yaz; lab ödevi varsa başla",
-       "CS1011": "ana kavramları bakmadan 5 madde yaz, LMS özetiyle karşılaştır", "ENEN1001": "dersteki yazı kalıbıyla 1 kısa paragraf yaz"}
-PREP = {"MATH1001": "BUders videosu (1.25x) + LMS özeti, 2 örneği kendin çöz", "PHYS1001": "Rehber Mühendis videosu + LMS özeti, anlamadığın 2 yeri işaretle (derste sor)",
-        "PHYS1002": "Rehber Mühendis videosu + LMS özeti, anlamadığın 2 yeri işaretle (derste sor)", "CS1001": "LMS ders notunu oku, örnekleri kendin yaz",
-        "CS1011": "Akkaya videosu + LMS slaytlarına göz at", "ENEN1001": "Demirtaş videosu, konunun yazı kalıbını not al"}
-
 def _topic(c, u):
     return SYL[c].get(u, "o haftanın konusu")
 
-def _rev(day, u, courses, extra=""):
-    parts = "; ".join(f"{COURSE_NAME[c]} ({_topic(c, u)}): {REV[c]}" for c in courses)
-    links = dedupe([l for c in courses for l in vids(c, u, 2)])
-    return blk(f"Bugünün tekrarı (üni W{u}) — önce LMS özetlerini oku (10 dk). {parts}.{extra} Yanlışlar hata defterine. (60 dk)", links)
+# Günlük 1 saat ders çalışması (Kaan, 6 Kasım 2026: "bootcamp + günde 1 saat hangi derse çalışacağım; günlük ders tekrarı da
+# olabilir, derslere gidicem"). Kural: her gün tek 60 dk blok; ders, o gün (ya da o hafta) dersi işlenen derstir, yani her ders
+# haftada ders günü sayısı kadar saat alır: Matematik I 2 sa, Fizik I 1 sa, Fizik II 2 sa, CS 1001 1 sa, CS 1011 30 dk, İngilizce 30 dk.
+# Yeni konuya önceden hazırlık yok (derse girip dinliyor); tekrar = dersteki örnekleri bakmadan yeniden çözmek + birkaç problem.
+DAY_STUDY = {   # gün anahtarı → (başlık, [(ders, dakika)])
+    "mon": ("bugünkü iki dersin tekrarı", [("CS1011", 30), ("CS1001", 30)]),
+    "tue": ("bugünkü dersin tekrarı", [("PHYS1002", 60)]),
+    "wed": ("bugünkü dersin tekrarı (Salı + Çarşamba konusu)", [("PHYS1002", 60)]),
+    "thu": ("bugünkü dersin tekrarı", [("MATH1001", 60)]),
+    "fri": ("Perşembe + Cuma derslerinin tekrarı", [("PHYS1001", 60)]),
+    "sat": ("haftanın tekrarı (Perşembe + Cuma dersleri)", [("MATH1001", 60)]),
+    "sun": ("haftanın tekrarı", [("CS1001", 30), ("ENEN1001", 30)]),
+}
+STUDY_HOW = {"MATH1001": "dersteki örnekleri kapatıp yeniden çöz, sonra 4 problem (Thomas bölüm sonu, tek numaralılar; cevap kitabın sonunda)",
+             "PHYS1001": "dersteki örnekleri kapatıp çöz, sonra 3 problem (Serway bölüm sonu); her soruda önce verilenler, birimler ve şekil",
+             "PHYS1002": "dersteki örnekleri kapatıp çöz, sonra 3 problem (Serway bölüm sonu); her soruda önce şekil, yükler ve yönler",
+             "CS1001": "dersteki örnek kodları Thonny'de bakmadan yeniden yaz; çalıştırmadan önce çıktıyı kağıtta tahmin et",
+             "CS1011": "dersin ana kavramlarını bakmadan 5 madde yaz, slaytla karşılaştır, eksikleri tamamla",
+             "ENEN1001": "dersteki yazı kalıbıyla 1 kısa paragraf yaz, gramer noktasını karta not et"}
 
-def _prep(label, u, courses):
-    parts = "; ".join(f"{COURSE_NAME[c]} ({_topic(c, u)}): {PREP[c]}" for c in courses)
-    links = dedupe([l for c in courses for l in vids(c, u, 2)])
-    return blk(f"Yarına hazırlık — {label}. {parts}. (60 dk)", links)
+MATH_PLAYLIST = [("BUders Calculus-1 oynatma listesi (dersteki konuyu listeden seç)", f"https://www.youtube.com/playlist?list={V.SOURCES['MATH1001']['pl']}")]
+
+def _study(key, u, cs_note=""):
+    title, parts = DAY_STUDY[key]
+    head = " + ".join(COURSE_NAME[c] for c, _ in parts) + f": {title}."
+    steps = [head]
+    for c, m in parts:
+        # Matematik I hocası syllabus sırasını değil kendi ders notu sırasını izliyor (23 Ekim 2026): konu = o haftaki ders notu
+        topic = "hocanın bu haftaki ders notu" if c == "MATH1001" else f"syllabus W{u}: {_topic(c, u)} — derste işlenen konu farklıysa onu çalış"
+        steps.append(f"{COURSE_NAME[c]} ({m} dk; {topic}): {STUDY_HOW[c]}."
+                     + (cs_note if c == "CS1001" else ""))
+    steps.append("Bitti sayılır: örnekleri bakmadan çözebildin; yanlışlar hata defterinde. Takıldığın yeri derste hocaya sor.")
+    # Matematik I videoları syllabus haftasına göre eşleşmez (hoca kendi sırasında): yalnızca BUders oynatma listesi
+    links = dedupe([l for c, _ in parts for l in (MATH_PLAYLIST if c == "MATH1001" else vids(c, u, 2))])
+    return dict(blk(" ".join(steps) + " (60 dk)", links), steps=steps)
 
 def unistudy_fall(n, u):
-    """İçerik haftası n (güz, dersler var): hafta içi her gün 'bugünün tekrarı' + 'yarına hazırlık', Cumartesi haftanın tekrarı,
-    Pazar gelecek haftaya hazırlık — o haftanın konuları ve Türkçe videolarıyla."""
+    """İçerik haftası n (güz, dersler var): her gün 1 saat, o günün dersinin tekrarı (DAY_STUDY), o haftanın konusu ve Türkçe videolarıyla."""
     bw = CS_BW.get(u)
-    if bw is None or bw < n: cs_note = f" CS 1001: bootcamp bunu Hafta {bw}'de yaptı, okul ödevini bakmadan çöz." if bw else ""
-    elif bw == n: cs_note = " CS 1001: bootcamp bu hafta aynı konuda, problem setleri birbirini tamamlar."
-    else: cs_note = f" CS 1001: okul bootcamp'in önünde (bootcamp Hafta {bw}'de derinleştirecek), LMS notundaki örnekleri kendin yaz."
+    if bw is None or bw < n: cs_note = f" Bootcamp bu konuyu {bw}. haftada yaptı." if bw else ""
+    elif bw == n: cs_note = " Bootcamp bu hafta aynı konuda; ikisi birbirini tamamlar."
+    else: cs_note = f" Okul bootcamp'in önünde (bootcamp bu konuyu {bw}. haftada derinleştirecek)."
+    out = {k: _study(k, u, cs_note) for k in DAY_STUDY}
     nxt = C.BY_C.get(C.BY_N[n]['c'] + 1)
-    camp_next = bool(nxt and nxt['kind'] == 'camp')
-    u2 = u + 1
-    if camp_next:
-        sun = blk(f"Gelecek haftaya hazırlık: {nxt['camp']['label']} başlıyor. Kamp planına göz at, vize/final kapsamındaki konuların listesini çıkar, "
-                  f"eksik özet/video kalan konuları işaretle. (90 dk)")
-    else:
-        parts = "; ".join(f"{COURSE_NAME[c]}: {_topic(c, u2)}" for c in ("MATH1001", "PHYS1001", "PHYS1002", "CS1001", "CS1011", "ENEN1001"))
-        sun = blk(f"Gelecek haftaya hazırlık (üni W{u2}) — her dersin yeni konusuna videodan ve LMS özetinden kısa bir giriş yap, sorularını not al. {parts}. (90 dk)",
-                  dedupe(vids("MATH1001", u2, 2) + vids("PHYS1001", u2, 2) + vids("PHYS1002", u2, 2)))
-    return {
-        "mon_rev": _rev("mon", u, DAY_COURSES["mon"], cs_note),
-        "mon_prep": _prep("Salı Fizik II", u, ["PHYS1002"]),
-        "tue_rev": _rev("tue", u, DAY_COURSES["tue"]),
-        "tue_prep": _prep("Çarşamba Fizik II (konunun devamı, soru çözümüne ağırlık)", u, ["PHYS1002"]),
-        "wed_rev": _rev("wed", u, DAY_COURSES["wed"]),
-        "wed_prep": _prep("Perşembe Matematik I ve Fizik I", u, ["MATH1001", "PHYS1001"]),
-        "thu_rev": _rev("thu", u, ["MATH1001", "PHYS1001", "ENEN1001"]),
-        "thu_prep": _prep("Cuma CS 1001 lab dersi", u, ["CS1001"]),
-        "fri_rev": _rev("fri", u, DAY_COURSES["fri"]),
-        "fri_prep": blk("Ödev ve eksik kontrolü: Ödevler sekmesi, LMS duyuruları ve mailler; hafta sonuna kalan işlerin listesini çıkar, hata defterini gözden geçir. (60 dk)"),
-        "sat": blk(f"Haftanın tekrarı (üni W{u}): Matematik I ({_topic('MATH1001', u)}) 8 problem + Fizik I ({_topic('PHYS1001', u)}) 6 problem + Fizik II ({_topic('PHYS1002', u)}) 4 problem "
-                   f"+ CS 1001 lab/quiz kontrolü + İngilizce ({_topic('ENEN1001', u)}: 1 paragraf) + Etik ({_topic('CS1011', u)}: ödev takibi); yanlışlar hata defterine. (90 dk)",
-                   dedupe(vids("ENEN1001", u, 2) + vids("CS1011", u, 2))),
-        "sun": sun,
-    }
+    if nxt and nxt['kind'] == 'camp':
+        steps = [f"Gelecek hafta {nxt['camp']['label']} başlıyor (bootcamp durur).", "Kamp planına göz at; her dersin sınav kapsamındaki konularını listele, en zayıf 3 konuyu işaretle."]
+        out["sun"] = dict(blk(" ".join(steps) + " (60 dk)"), steps=steps)
+    return out
 
 # 23 Ekim 2026 yeniden başlangıç: kamp Cuma 21:47'de başlar (calendar_plan.PLAN_START); Matematik I hocanın ders notu sırasıyla (MATH_LECTURES).
 # Vize kampı kuyruğu (Kaan, 21 Ekim 2026): "hiçbir telafi yapmadım, sistemi tamamen sıfırla. 21 Ekim Çarşamba 18.30 vize kampı başlıyor;
@@ -210,7 +205,9 @@ def _vz_review(c, r):
 
 def camp_queue_days():
     """{tarih: [görev, ...]}: PLAN_START'tan güz vize kampının son gününe kadar. Önce vize_queue sırayla, sonra tekrar turları."""
-    end = max(x['end'] for x in C.CAL if x['kind'] == 'camp' and x['camp']['exam'] == 'vize' and x['camp']['sem'] == 'fall')
+    ends = [x['end'] for x in C.CAL if x['kind'] == 'camp' and x['camp']['exam'] == 'vize' and x['camp']['sem'] == 'fall']
+    if not ends: return {}          # 9 Kasım 2026: plan vize kampından sonra başlıyor, kamp kuyruğu yok
+    end = max(ends)
     q = vize_queue(); order = vize_order(); out = {}; d = C.PLAN_START; r = 0; k = 0
     while d <= end:
         n = min(VZ_LOAD[d.weekday()], len(day_clock.free_slots(d)))
@@ -231,8 +228,7 @@ def uni_note_fall(n, u):
     elif bw == n: sync = " — bootcamp bu hafta aynı konuda; okul anlatımını dinle, bootcamp problem setine ağırlık ver."
     else: sync = f" — DİKKAT: okul bootcamp'in önünde (bootcamp Hafta {bw}'de derinleştirecek). Okul konusunu Pazartesi bloğunda LMS notlarından çalış; quiz/vize kapsamına girer."
     extra = ""
-    if u == 9: extra = " CS 1001 syllabus'ta üni W9 = MIDTERM (%30, Lists'e kadar): tarihi OBS/LMS duyurusundan doğrula; kamp haftalarında Lists'e kadar okul notlarından çalışıldı."
-    if u == 13: extra = " CS 1001 QUIZ 2 (Dictionaries'e kadar) bu hafta: Pazartesi bloğu quiz tekrarı."
+    if u == 13: extra = " CS 1001 QUIZ 2 (Dictionaries'e kadar) bu hafta: Pazartesi ve Pazar blokları quiz tekrarı."
     if u == 14: extra = " Dersler 25 Aralık'ta bitiyor; 21 Aralık'tan itibaren final kampı (bootcamp durur)."
     if u == 10: extra = " Matematik I syllabus'ta W10 'Midterm' yazıyor — resmi vize dönemi geçti, OBS'yi doğrula."
     return (f"CS 1001 (üni W{u}): {cs}{sync}{extra} Matematik I: {MATH.get(u,'—')}. Fizik I: {PHYS1.get(u,'—')}. Fizik II: {PHYS2.get(u,'—')} (LMS'te syllabus yok, tahmini). "

@@ -301,7 +301,7 @@ front = f'''
   <p class="eyebrow">Antalya Bilim Üniversitesi · Bilgisayar Mühendisliği 1. sınıf · 2026–2027</p>
   <h1>10-Month Computer Science &amp; Software Engineering Foundation Program</h1>
   <p class="subtitle">University-Integrated • AI-Free • 40 içerik haftası + 14 üniversite kamp haftası</p>
-  <p class="lead">{C.PLAN_START.day} {TRM[C.PLAN_START.month-1]} {C.PLAN_START.year} – {END.day} {TRM[END.month-1]} {END.year} ({len(C.CAL)} takvim haftası: 40 bootcamp + 14 kamp). Toplam planlı deep-work: <strong>{mins/60:.0f} saat</strong> (haftalık {mins/60/40:.1f} ortalama) · üniversite kendi çalışması (bootcamp planı içinde): <strong>{usm/60:.0f} saat</strong> · <strong>{ex}</strong> egzersiz · <strong>{pr}</strong> problem · <strong>{asg}</strong> assignment · Web App 1 + Capstone · 10 checkpoint · kamp haftalarında üniversite çalışması: <strong>{CAMP_US/60:.0f} saat</strong>.</p>
+  <p class="lead">{C.PLAN_START.day} {TRM[C.PLAN_START.month-1]} {C.PLAN_START.year} – {END.day} {TRM[END.month-1]} {END.year} ({len(C.CAL)} takvim haftası: 40 bootcamp + {len(C.CAL) - 40} kamp). Toplam planlı deep-work: <strong>{mins/60:.0f} saat</strong> (haftalık {mins/60/40:.1f} ortalama) · üniversite kendi çalışması (bootcamp planı içinde): <strong>{usm/60:.0f} saat</strong> · <strong>{ex}</strong> egzersiz · <strong>{pr}</strong> problem · <strong>{asg}</strong> assignment · Web App 1 + Capstone · 10 checkpoint · kamp haftalarında üniversite çalışması: <strong>{CAMP_US/60:.0f} saat</strong>.</p>
   <div class="hero-actions"><button id="gotoToday" class="btn">Bu haftaya git</button><span id="overall" class="overall"></span></div>
 </div>
 

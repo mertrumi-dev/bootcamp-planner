@@ -55,7 +55,7 @@ def free_slots(d, with_us=False):
     """Telafi için boş saatler (başlangıç dakikası listesi), yemekler ayrıldıktan sonra."""
     busy = busy_on(d, with_us)
     lo, hi = WINDOW[d.weekday()]
-    first = d == C.PLAN_START
+    first = d == C.PLAN_START and C.PLAN_START_MIN > 0     # plan günün ortasında başladıysa
     if first: lo = C.PLAN_START_MIN                      # ilk gün akşam başlar; yemek öncesinde
     for a, b in (() if first else MEALS):                                   # yemek: aralıkta ilk boş 45 dk
         t = _first_free(busy, a, b + MEAL, MEAL, a)

@@ -1,6 +1,6 @@
 # bootcamp-planner
 
-Kaan'ın 54 takvim haftalık (40 içerik + 14 üniversite kampı), **AI-free** bilgisayar bilimi / yazılım mühendisliği bootcamp planının kaynak kodu. ABÜ Bilgisayar Mühendisliği 1. sınıf ders programıyla entegre. Genel durum: [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md).
+Kaan'ın 51 takvim haftalık (40 içerik + 11 üniversite kampı), **AI-free** bilgisayar bilimi / yazılım mühendisliği bootcamp planının kaynak kodu. ABÜ Bilgisayar Mühendisliği 1. sınıf ders programıyla entegre. Genel durum: [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md).
 
 ## Dosyalar
 | Dosya | Sorumluluk |

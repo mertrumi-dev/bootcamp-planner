@@ -114,11 +114,12 @@ if __name__ == "__main__":
     uni['syllabus']['CS1001'] = {str(k): v for k, v in uni_sync.CS1001.items()}
     uni['plan_start'] = C.PLAN_START.isoformat()
     # plan_version değişince studyhub seed'i planı baştan kurar (kullanıcı verisi olan bloklar hariç) ve lab haftalarını sıfırlar
-    uni['plan_version'] = "2026-10-23-vize-kampi"
+    uni['plan_version'] = "2026-11-09-bootcamp"
     uni['vize_order'] = uni_sync.vize_order()       # studyhub: kamp görevinin dersi ve sırası
     # 21 Ekim 2026 (Kaan: "sistemi tamamen sıfırla") ve 23 Ekim 2026 (Kaan: "şu an baştan başlat"): bu sürüme geçerken eski planın
     # bitti/notlu görevleri taşınmaz, silinir. Yalnızca bu sürüm için; plan_version değişince ilerleme yine taşınır.
-    uni['reset_progress'] = "2026-10-23-vize-kampi"; uni.pop('carry_over', None)
+    # 6 Kasım 2026 (Kaan, vizeler bitti: "9 Kasım bootcamp başlat, tüm program sıfırlansın"): yine sıfırlama.
+    uni['reset_progress'] = "2026-11-09-bootcamp"; uni.pop('carry_over', None)
     uni['lab_start'] = next(x['start'] for x in C.CAL if x['lab_default']).isoformat()
     json.dump(uni, open(os.path.join(STUDYHUB_DATA, 'university.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     os.makedirs(MAC_OUT, exist_ok=True)
