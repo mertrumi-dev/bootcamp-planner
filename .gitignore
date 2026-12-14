@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+# üretilen dosyalar (python3 build.py / export.py ile yeniden üretilir)
+artifact.html
+print.html
+*.png
+*.pdf
+out/
